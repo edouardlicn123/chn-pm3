@@ -1,0 +1,48 @@
+# 游戏镜像与本体（不要入库）
+*.gdi
+*.cdi
+*.chd
+*.cue
+*.bin
+*.iso
+*.mds
+*.mdf
+*.ccd
+*.img
+*.7z
+*.rar
+*.zip
+
+# 受版权保护的完整游戏文本/资源：仅本地参考，不要提交
+reference/dos-cn/*.TXT
+reference/dos-cn/**/*.TXT
+reference/dos-cn/DIALOGUE.txt
+reference/dc-text/
+reference/dc-game-extracted/
+reference/dc-game/
+reference/pm3winxp/
+reference/pm3winxp-extracted/
+reference/pm3xp-text/
+reference/pm3xp-gft/
+
+# 数据中间件（文件清单可保留，提取产物忽略）
+data/*.csv
+data/text/*.jsonl
+data/text/*.sqlite3
+data/text/*.sqlite3-*
+
+# 临时文件
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# 重建/调查产物（体积大或可再生成，不入库）
+work/
+tools/udp-size-test/build/
+tools/udp-size-test/bin/
+tools/udp-size-test/obj/
+
+# 上游工具链：克隆仓库的嵌套 .git 与可再下载的发布压缩包
+tools/upstream/UniversalDreamcastPatcher/.git/
+tools/upstream/udp-release/*.tar.gz

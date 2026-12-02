@@ -1,9 +1,16 @@
 # chn-pm3
 dreamcast美少女梦工场2+3合集汉化。
 
+## 文档体系
+
+文档分两类，各有索引：
+
+- **技术文档 `docs/`**（长期有效）：格式破解、数据事实、机制分析与工程说明 → [docs/INDEX.md](docs/INDEX.md)，其中[经验与方法论](docs/experience-and-methodology.md)沉淀全项目铁律与教训。
+- **阶段性开发文档 `devdocs/`**（带日期/状态，结论可能被后续修正）：各阶段计划、根因排查与决策记录 → [devdocs/INDEX.md](devdocs/INDEX.md)，含「被修正记录」表防引用过期结论。
+
 ## 方案与勘查
 
-- [汉化方案（草案）](docs/PLAN.md)：版本信息、技术路线、风险与分阶段任务。
+- [汉化方案（草案）](devdocs/001-PLAN.md)：版本信息、技术路线、风险与分阶段任务。
 - [DC 镜像勘查报告](docs/disc-layout.md)：验盘、解包、文件清单、ABP 压缩格式破解始末。
 - [DC 字库汉字覆盖分析](docs/font-coverage.md)：GFT 格式破解；DC 只有日文 JIS 字形，繁中缺 160 高频字、简体覆盖率 64%。
 - [简繁汉字显示方案调研](docs/font-solutions.md)：Rent-A-Hero / prism_dc_cn / deSPIRIA 的字库做法，以及迁移到本作 GFT 的五条路径与推荐顺序。

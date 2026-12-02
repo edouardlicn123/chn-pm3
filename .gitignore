@@ -24,12 +24,15 @@ reference/pm3winxp/
 reference/pm3winxp-extracted/
 reference/pm3xp-text/
 reference/pm3xp-gft/
+# 原版图片资源（从镜像/安装包提取，勿入库）
+pm3source/pics/
 
 # 数据中间件（文件清单可保留，提取产物忽略）
 data/*.csv
 data/text/*.jsonl
 data/text/*.sqlite3
 data/text/*.sqlite3-*
+data/text/*.sqlite3.bak-*
 
 # 临时文件
 __pycache__/
@@ -46,3 +49,28 @@ tools/udp-size-test/obj/
 # 上游工具链：克隆仓库的嵌套 .git 与可再下载的发布压缩包
 tools/upstream/UniversalDreamcastPatcher/.git/
 tools/upstream/udp-release/*.tar.gz
+
+# ============ 非代码类（2026-12-03 全量排除） ============
+
+# 补丁产物：全部由 tools + data/text 配置再生，不入库
+patches/
+
+# 参考资源：版权本体提取物
+reference/dc-talk/
+
+# 上游第三方仓库（本地参考克隆，不入库）
+tools/upstream/
+
+# 语料：版权文本（XP/PC98 官方译文导出）
+data/text/corpus_zh_hans.txt
+data/text/corpus_zh_hant.txt
+
+# 分配表备份与旧格式（现行配置 = slot_allocation.csv，单独保留）
+data/text/slot_allocation.csv.bak-*
+data/text/slot_allocation.json
+data/text/slot_allocation.json.bak-*
+
+# 派生/中间数据（工具可再生）
+data/text/translation_matches.csv
+data/text/translation_stats.json
+data/text/pending_translation.json

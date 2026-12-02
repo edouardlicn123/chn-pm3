@@ -33,7 +33,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from gft_slots import _is_kanji  # noqa: E402
+from gft_slots import _is_kanji, SlotMap  # noqa: E402
 from pack_dc_evx import pack_evx  # noqa: E402
 
 BINS = Path("reference/dc-text")
@@ -82,6 +82,31 @@ class SjisEncoder:
         self._nonblank: Dict[Tuple[str, int], bool] = {}
         self.font_dir = font_dir
         self.unk: Dict[str, int] = {}
+        self._native_map: Optional[SlotMap] = None   # 惰性构建：仅 alloc 缺字回退时用
+
+    def _native_kanji_code(self, ch: str) -> Optional[int]:
+        """汉字不在借字表时，回退到 cp932 原生码（若字库有非空字形）。
+
+        背景（2026-12-02）：「攻/防/禦/頁/錄」等日文 JIS 汉字在游戏原版
+        H24ZN1 字库里本就有字形，无需借字。旧编码器只查 alloc 表，查不到
+        就填 0x8181 占位符 → 显示为「記＝日期」这类缺字乱码。这里回退到
+        原生 cp932 码并用 SlotMap 校验字形非空，避免误用空白槽。
+        返回原生码 int，或 None（不可回退，仍按缺字处理）。
+        """
+        try:
+            b = ch.encode("cp932")
+        except UnicodeEncodeError:
+            return None
+        code = b[0] << 8 | b[1]
+        if self._native_map is None:
+            self._native_map = SlotMap(str(self.font_dir))
+        slot = self._native_map.code_to_slot.get(code)
+        if slot is None:
+            return None
+        # 复用现有字形缓存机制，key 用 (book, index)
+        if self._glyph_blank(slot.book.replace("H24", ""), slot.index):
+            return None
+        return code
 
     def _glyph_blank(self, book: str, index: int) -> bool:
         key = (book, index)
@@ -102,6 +127,10 @@ class SjisEncoder:
         if _is_kanji(ch):
             code = self.alloc.get(ch)
             if code is None:
+                # 借字表未收录：先回退 cp932 原生码（字库已有字形则直接用）
+                native = self._native_kanji_code(ch)
+                if native is not None:
+                    return bytes((native >> 8, native & 0xFF))
                 self.unk[ch] = self.unk.get(ch, 0) + 1
                 return b"\x81\x81"      # 占位，最后统一报错
             return bytes((code >> 8, code & 0xFF))

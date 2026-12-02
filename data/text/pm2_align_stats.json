@@ -1,0 +1,19 @@
+{
+  "pm2_units": 8682,
+  "pm2_translatable": 7352,
+  "dos_units": 4318,
+  "dos_dialogue_units": 4318,
+  "candidate_pool": 1456208,
+  "scored_pairs": 288,
+  "proposal_count": 230,
+  "assigned_count": 82,
+  "confidence_counts": {
+    "medium": 27,
+    "high": 4,
+    "low": 51
+  },
+  "coverage_pct": 1.12,
+  "min_score": 0.55,
+  "min_shared": 4,
+  "max_candidates": 300
+}

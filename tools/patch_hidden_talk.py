@@ -53,6 +53,56 @@ INDEX_MODE = {"NAMEIN"}
 CHAR_NORM = {"\u223c": "\uff5e", "\u301c": "\uff5e", "\u2212": "\uff0d",
              "\u2015": "\u2014"}
 
+# XP 官方繁中 _NAMEIN.EVX 的 seg24/25 把「名前(名)」与「名字(姓)」译反。
+# DC 原文 seg24=娘の名前(%frstname2)、seg25=娘の名字(%fmlyname2)，按 DC 语义纠正。
+#
+# 菜单行宽修复（2026-12-02，菜单偏移根因）：
+#   菜单窗口按可见宽度折行、菜单项按行数底部锚定。XP 官方译文行宽
+#   与 DC 窗口宽不匹配时（如确认菜单两行 13/17 > 窗口 15），段尾补格
+#   折出幻影空行，菜单整体上移一行、第一项被裁切。
+#   修复原则：每行可见宽度 ≤ 原版对应行宽（全角=2 半角位，半角=1），
+#   且补格放在行内而非行尾换行后。
+#   seg20 确认菜单：原版两行各 15 半角；seg63/64、70/71 名字确认菜单：
+#   原版 [10, 9]。
+NAMEIN_OVERRIDES = {
+    20: " \x1b[01   全部正確   \x1b]\n \x1b[02稍微改一下\x1b]    ",
+    24: "\x1b[01\x1bG1131小女孩的名字:\x1bG0222\x1b%frstname2\x1b]\n",
+    25: "\x1b[02\x1bG1131小女孩的姓氏:\x1bG0222\x1b%fmlyname2\x1b]\n",
+    63: " \x1b[01   對的  \x1b]\n ",
+    64: " \x1b[02  弄錯了\x1b#06\x1b#\x1b]",
+    70: " \x1b[01   對的  \x1b]\n ",
+    71: " \x1b[02  弄錯了\x1b#06\x1b#\x1b]",
+}
+
+# 等长模式（--equal-length）下的精简译文：译文编码后必须 ≤ DC 原段字节数，
+# 不足部分补 0x20（半角空格，原版文本本身含 0x20，引擎可渲染）。
+# 注意：EVX 段以 0x00 结尾，禁止用 0x00 填充（会多出空段推错 seg 索引）。
+EQ_OVERRIDES: Dict[str, Dict[int, str]] = {
+    "NAMEIN": {
+        33: "我是妖精女王，你一生追逐財富，也被財富追逐，就算家產萬千，心靈也不得安寧。",
+        37: "旅行者",
+        46: "騎士",
+        61: "\x1bG0111\x1bn女兒名字",
+        68: "\x1bG0111\x1bn女兒姓氏",
+        75: "\x1bG0111\x1bn女兒的生日",
+        76: "\x1bG0111 女兒的血型",
+    },
+    # 等长模式精简版（原译文超长的段）
+    "_talk0": {
+        10: "爸爸，家裡雖窮，您卻對我很好喔！",
+        13: "家裡雖窮，但我最喜歡溫柔的爸爸了。",
+        17: "爸爸，我可愛嗎？有這麼可愛的女兒，高興嗎？",
+        50: "我們家是有頭有臉的名門，真的嗎？那名門是什麼意思？",
+    },
+    "_talk1": {
+        36: "咦？爸爸……您剛說什麼嗎？嗚，頭好痛……",
+    },
+    "_talk2": {
+        69: "礦山的工作我差不多習慣了。雖說是男生的工作，女孩子只要肯努力也做得來。",
+        93: "王宮的工作我也差不多習慣了。剛開始很緊張，現在已經不會了。以後當上公主，就能住在這種地方吧！",
+    },
+}
+
 
 def normalize(text: str) -> str:
     return "".join(CHAR_NORM.get(c, c) for c in text)
@@ -93,11 +143,17 @@ def load_xp_translations(con, xp_name: str, cjk_only: bool = True) -> List[str]:
         "JOIN sources s ON s.source_id=f.source_id "
         f"WHERE s.code='pm3xp' AND f.rel_path=? {cond} "
         "ORDER BY u.seq", (xp_name,)).fetchall()
-    return [r[0] for r in rows]
+    texts = [r[0] for r in rows]
+    if xp_name == "_NAMEIN.EVX":
+        for seq, text in NAMEIN_OVERRIDES.items():
+            if 0 <= seq < len(texts):
+                texts[seq] = text
+    return texts
 
 
 def patch_script(name: str, enc: SjisEncoder, con, zh_col: str,
-                 to_hans, out_dir: Path, dry_run: bool) -> dict:
+                 to_hans, out_dir: Path, dry_run: bool,
+                 eq_len: bool = False) -> dict:
     raw = (TALK_DIR / f"{name}.EVX").read_bytes()
     assert raw[:4] == b"EVX0", f"{name}: 非 EVX0"
     f4, f8 = struct.unpack_from("<II", raw, 4)
@@ -126,15 +182,30 @@ def patch_script(name: str, enc: SjisEncoder, con, zh_col: str,
                 "problems": [f"对白数不匹配 dc={len(dlg)} xp={len(zh_list)}"]}
 
     new_segs: Dict[int, bytes] = {}
+    expect_text: Dict[int, str] = {}
     delta = 0
+    padded = 0
     problems: List[str] = []
     for (si, off, seg), zh in zip(dlg, zh_list):
         text = normalize(to_hans(zh) if to_hans else zh)
+        if eq_len and si in EQ_OVERRIDES.get(name, {}):
+            text = EQ_OVERRIDES[name][si]
         try:
             new = enc.encode(text)
         except ValueError as exc:
             problems.append(f"段{si}: 编码失败 {exc}")
             continue
+        expect_text[si] = text
+        if eq_len:
+            if len(new) > len(seg):
+                problems.append(
+                    f"段{si}: 等长模式超长 {len(new)}>{len(seg)} 字节，需精简译文")
+                continue
+            if len(new) < len(seg):
+                npad = len(seg) - len(new)
+                new = new + b" " * npad
+                expect_text[si] = text + " " * npad
+                padded += 1
         new_segs[si] = new
         delta += len(new) - len(seg)
 
@@ -170,9 +241,10 @@ def patch_script(name: str, enc: SjisEncoder, con, zh_col: str,
             problems.append(f"段{i} 意外变化")
     rev = {v: k for k, v in enc.alloc.items()}
     for (si, off, seg), zh in zip(dlg, zh_list):
-        text = normalize(to_hans(zh) if to_hans else zh)
+        if si not in expect_text:
+            continue
         back = decode_sjis(segs2[si][1], enc)
-        if back != text:
+        if back != expect_text[si]:
             problems.append(f"段{si}: 解码回读不一致")
 
     if problems:
@@ -193,6 +265,7 @@ def patch_script(name: str, enc: SjisEncoder, con, zh_col: str,
         (out_dir / f"{name}.ABP").write_bytes(blob_padded)
     return {"name": name, "ok": True, "replaced": len(new_segs),
             "dec_old": len(raw), "dec_new": len(new_raw), "delta": delta,
+            "padded": padded, "eq": eq_len,
             "comp": len(blob), "slot": slot,
             "written": slot if not dry_run else 0}
 
@@ -298,7 +371,12 @@ def main() -> None:
     ap.add_argument("--out-dir", default="")
     ap.add_argument("--disc", default="")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--equal-length", nargs="*", metavar="NAME", default=None,
+                    help="等长回填模式（不足补 0x20、超长报错），"
+                         "不带参数默认 NAMEIN；f8 锚点不移动")
     args = ap.parse_args()
+
+    eq_names = None if args.equal_length is None else (args.equal_length or ["NAMEIN"])
 
     out_dir = Path(args.out_dir) if args.out_dir else OUT_EVX / args.version
 
@@ -315,15 +393,18 @@ def main() -> None:
 
     results = []
     for name in sorted(XP_FILES):
-        r = patch_script(name, enc, con, zh_col, to_hans, out_dir, args.dry_run)
+        r = patch_script(name, enc, con, zh_col, to_hans, out_dir,
+                         args.dry_run, eq_len=bool(eq_names and name in eq_names))
         results.append(r)
 
     print(f"\n=== 隐藏闲聊回填 ({zh_col}, {'dry-run' if args.dry_run else '写盘'}) ===")
     all_ok = True
     for r in results:
         if r["ok"]:
+            eq = " 等长" if r.get("eq") else ""
+            pad = f" 补格{r['padded']}" if r.get("padded") else ""
             print(f"  {r['name']}: 替换 {r['replaced']} 段  "
-                  f"raw {r['dec_old']}->{r['dec_new']} ({r['delta']:+d})  "
+                  f"raw {r['dec_old']}->{r['dec_new']} ({r['delta']:+d}){eq}{pad}  "
                   f"comp {r['comp']}/{r['slot']}  FIT")
         else:
             all_ok = False

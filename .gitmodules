@@ -1,0 +1,3 @@
+[submodule "tools/upstream/UniversalDreamcastPatcher"]
+	path = tools/upstream/UniversalDreamcastPatcher
+	url = https://github.com/DerekPascarella/UniversalDreamcastPatcher.git

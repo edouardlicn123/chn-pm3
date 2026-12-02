@@ -1,0 +1,272 @@
+{
+  "jsonl": "/home/edo/chn-pm3/data/text/pm2_text.jsonl",
+  "exe": "/home/edo/chn-pm3/reference/dc-game-extracted/PRIMA2.EXE",
+  "units": {
+    "unit_count": 8682,
+    "class_counts": {
+      "japanese_text": 7407,
+      "resource_path": 1230,
+      "placeholder": 23,
+      "ascii_label": 20,
+      "binary_fp": 2
+    },
+    "placeholder_total": 2534,
+    "placeholder_counts": {
+      "%s": 2444,
+      "%4d": 43,
+      "%02d": 16,
+      "%03d": 8,
+      "%2d": 8,
+      "%04d": 5,
+      "%3d": 5,
+      "%c": 1,
+      "%d": 1,
+      "%8s": 1,
+      "%6s": 1,
+      "%14s": 1
+    },
+    "placeholder_position_counts": {
+      "0:%s": 1912,
+      "1:%s": 488,
+      "2:%s": 41,
+      "0:%4d": 35,
+      "0:%03d": 8,
+      "0:%2d": 8,
+      "0:%02d": 5,
+      "1:%4d": 4,
+      "2:%4d": 4,
+      "0:%04d": 3,
+      "1:%02d": 3,
+      "3:%02d": 3,
+      "3:%s": 3,
+      "0:%3d": 2,
+      "2:%3d": 2,
+      "5:%02d": 2,
+      "4:%02d": 2,
+      "0:%c": 1,
+      "1:%d": 1,
+      "4:%3d": 1,
+      "2:%02d": 1,
+      "3:%04d": 1,
+      "2:%04d": 1,
+      "1:%8s": 1,
+      "1:%6s": 1,
+      "1:%14s": 1
+    },
+    "units_with_multiple_placeholders": 499,
+    "named_macro_counts": {}
+  },
+  "raw_controls": {
+    "data_raw_range": [
+      "0xe3000",
+      "0x145a00"
+    ],
+    "rejected_runs_with_controls": 4847,
+    "rejected_bytes_with_controls": 12153,
+    "control_byte_counts": {
+      "0x01": 627,
+      "0x02": 531,
+      "0x03": 344,
+      "0x04": 367,
+      "0x05": 141,
+      "0x06": 173,
+      "0x07": 108,
+      "0x08": 178,
+      "0x09": 114,
+      "0x0a": 108,
+      "0x0b": 117,
+      "0x0c": 264,
+      "0x0d": 115,
+      "0x0e": 129,
+      "0x0f": 124,
+      "0x10": 349,
+      "0x11": 78,
+      "0x12": 63,
+      "0x13": 1213,
+      "0x14": 181,
+      "0x15": 89,
+      "0x16": 68,
+      "0x17": 69,
+      "0x18": 173,
+      "0x19": 61,
+      "0x1a": 46,
+      "0x1b": 47,
+      "0x1c": 73,
+      "0x1d": 35,
+      "0x1e": 35,
+      "0x1f": 41,
+      "0x7f": 16
+    },
+    "examples": [
+      {
+        "raw_offset": "0xe3000",
+        "len": 2,
+        "controls": [
+          "0x01"
+        ],
+        "preview": "d001"
+      },
+      {
+        "raw_offset": "0xe3007",
+        "len": 3,
+        "controls": [
+          "0x02"
+        ],
+        "preview": "80cf02"
+      },
+      {
+        "raw_offset": "0xe300b",
+        "len": 3,
+        "controls": [
+          "0x07"
+        ],
+        "preview": "80d507"
+      },
+      {
+        "raw_offset": "0xe300f",
+        "len": 3,
+        "controls": [
+          "0x07"
+        ],
+        "preview": "80d107"
+      },
+      {
+        "raw_offset": "0xe3013",
+        "len": 3,
+        "controls": [
+          "0x04"
+        ],
+        "preview": "802c04"
+      },
+      {
+        "raw_offset": "0xe3017",
+        "len": 3,
+        "controls": [
+          "0x04"
+        ],
+        "preview": "802704"
+      },
+      {
+        "raw_offset": "0xe301b",
+        "len": 3,
+        "controls": [
+          "0x04"
+        ],
+        "preview": "802a04"
+      },
+      {
+        "raw_offset": "0xe301f",
+        "len": 3,
+        "controls": [
+          "0x03"
+        ],
+        "preview": "809703"
+      },
+      {
+        "raw_offset": "0xe3023",
+        "len": 3,
+        "controls": [
+          "0x03"
+        ],
+        "preview": "809903"
+      },
+      {
+        "raw_offset": "0xe3027",
+        "len": 3,
+        "controls": [
+          "0x17",
+          "0x04"
+        ],
+        "preview": "801704"
+      },
+      {
+        "raw_offset": "0xe302b",
+        "len": 3,
+        "controls": [
+          "0x14",
+          "0x04"
+        ],
+        "preview": "801404"
+      },
+      {
+        "raw_offset": "0xe302f",
+        "len": 3,
+        "controls": [
+          "0x07"
+        ],
+        "preview": "80ec07"
+      },
+      {
+        "raw_offset": "0xe3033",
+        "len": 3,
+        "controls": [
+          "0x0c",
+          "0x02"
+        ],
+        "preview": "800c02"
+      },
+      {
+        "raw_offset": "0xe3037",
+        "len": 3,
+        "controls": [
+          "0x04"
+        ],
+        "preview": "802904"
+      },
+      {
+        "raw_offset": "0xe3043",
+        "len": 3,
+        "controls": [
+          "0x04"
+        ],
+        "preview": "802804"
+      },
+      {
+        "raw_offset": "0xe3047",
+        "len": 3,
+        "controls": [
+          "0x02"
+        ],
+        "preview": "802902"
+      },
+      {
+        "raw_offset": "0xe304f",
+        "len": 3,
+        "controls": [
+          "0x14",
+          "0x02"
+        ],
+        "preview": "801402"
+      },
+      {
+        "raw_offset": "0xe3053",
+        "len": 3,
+        "controls": [
+          "0x15",
+          "0x02"
+        ],
+        "preview": "801502"
+      },
+      {
+        "raw_offset": "0xe3057",
+        "len": 3,
+        "controls": [
+          "0x0d",
+          "0x02"
+        ],
+        "preview": "800d02"
+      },
+      {
+        "raw_offset": "0xe305f",
+        "len": 3,
+        "controls": [
+          "0x13",
+          "0x01"
+        ],
+        "preview": "801301"
+      }
+    ],
+    "note": "P0-8 decoded candidates are control-free by construction; these runs were rejected by the strict filter and are not translation units."
+  },
+  "failures": []
+}

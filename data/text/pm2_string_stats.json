@@ -1,0 +1,543 @@
+{
+  "min_len": 4,
+  "data_raw_range": [
+    "0xe3000",
+    "0x145a00"
+  ],
+  "candidate_count": 8682,
+  "decoded_count": 8680,
+  "decode_error_count": 2,
+  "candidate_bytes": 353060,
+  "decoded_bytes": 353046,
+  "unique_chars": 1935,
+  "aligned_start_count": 8674,
+  "aligned_ratio": 0.9990785533287261,
+  "placeholder_total": 2534,
+  "placeholder_counts": {
+    "%s": 2444,
+    "%4d": 43,
+    "%02d": 16,
+    "%03d": 8,
+    "%2d": 8,
+    "%04d": 5,
+    "%3d": 5,
+    "%14s": 1,
+    "%6s": 1,
+    "%8s": 1,
+    "%c": 1,
+    "%d": 1
+  },
+  "non_charset_unique_chars": 101,
+  "non_charset_top": [
+    {
+      "char": "%",
+      "codepoint": "U+0025",
+      "count": 2534
+    },
+    {
+      "char": "s",
+      "codepoint": "U+0073",
+      "count": 2451
+    },
+    {
+      "char": "M",
+      "codepoint": "U+004D",
+      "count": 1861
+    },
+    {
+      "char": "0",
+      "codepoint": "U+0030",
+      "count": 1466
+    },
+    {
+      "char": "B",
+      "codepoint": "U+0042",
+      "count": 1403
+    },
+    {
+      "char": "P",
+      "codepoint": "U+0050",
+      "count": 1324
+    },
+    {
+      "char": "\\",
+      "codepoint": "U+005C",
+      "count": 1270
+    },
+    {
+      "char": ".",
+      "codepoint": "U+002E",
+      "count": 1241
+    },
+    {
+      "char": "E",
+      "codepoint": "U+0045",
+      "count": 905
+    },
+    {
+      "char": "A",
+      "codepoint": "U+0041",
+      "count": 853
+    },
+    {
+      "char": "S",
+      "codepoint": "U+0053",
+      "count": 815
+    },
+    {
+      "char": "D",
+      "codepoint": "U+0044",
+      "count": 572
+    },
+    {
+      "char": "R",
+      "codepoint": "U+0052",
+      "count": 557
+    },
+    {
+      "char": "1",
+      "codepoint": "U+0031",
+      "count": 525
+    },
+    {
+      "char": "F",
+      "codepoint": "U+0046",
+      "count": 516
+    },
+    {
+      "char": "T",
+      "codepoint": "U+0054",
+      "count": 506
+    },
+    {
+      "char": "C",
+      "codepoint": "U+0043",
+      "count": 450
+    },
+    {
+      "char": "L",
+      "codepoint": "U+004C",
+      "count": 418
+    },
+    {
+      "char": "O",
+      "codepoint": "U+004F",
+      "count": 371
+    },
+    {
+      "char": "N",
+      "codepoint": "U+004E",
+      "count": 363
+    },
+    {
+      "char": "I",
+      "codepoint": "U+0049",
+      "count": 327
+    },
+    {
+      "char": "2",
+      "codepoint": "U+0032",
+      "count": 324
+    },
+    {
+      "char": "4",
+      "codepoint": "U+0034",
+      "count": 248
+    },
+    {
+      "char": "G",
+      "codepoint": "U+0047",
+      "count": 248
+    },
+    {
+      "char": "3",
+      "codepoint": "U+0033",
+      "count": 242
+    },
+    {
+      "char": "5",
+      "codepoint": "U+0035",
+      "count": 214
+    },
+    {
+      "char": "V",
+      "codepoint": "U+0056",
+      "count": 182
+    },
+    {
+      "char": ",",
+      "codepoint": "U+002C",
+      "count": 163
+    },
+    {
+      "char": "6",
+      "codepoint": "U+0036",
+      "count": 151
+    },
+    {
+      "char": "7",
+      "codepoint": "U+0037",
+      "count": 149
+    },
+    {
+      "char": "8",
+      "codepoint": "U+0038",
+      "count": 145
+    },
+    {
+      "char": "Z",
+      "codepoint": "U+005A",
+      "count": 133
+    },
+    {
+      "char": "9",
+      "codepoint": "U+0039",
+      "count": 121
+    },
+    {
+      "char": "J",
+      "codepoint": "U+004A",
+      "count": 119
+    },
+    {
+      "char": " ",
+      "codepoint": "U+0020",
+      "count": 114
+    },
+    {
+      "char": "d",
+      "codepoint": "U+0064",
+      "count": 87
+    },
+    {
+      "char": "+",
+      "codepoint": "U+002B",
+      "count": 73
+    },
+    {
+      "char": "-",
+      "codepoint": "U+002D",
+      "count": 56
+    },
+    {
+      "char": "H",
+      "codepoint": "U+0048",
+      "count": 50
+    },
+    {
+      "char": "m",
+      "codepoint": "U+006D",
+      "count": 40
+    },
+    {
+      "char": "p",
+      "codepoint": "U+0070",
+      "count": 32
+    },
+    {
+      "char": "b",
+      "codepoint": "U+0062",
+      "count": 29
+    },
+    {
+      "char": "W",
+      "codepoint": "U+0057",
+      "count": 26
+    },
+    {
+      "char": "_",
+      "codepoint": "U+005F",
+      "count": 24
+    },
+    {
+      "char": "X",
+      "codepoint": "U+0058",
+      "count": 23
+    },
+    {
+      "char": "U",
+      "codepoint": "U+0055",
+      "count": 21
+    },
+    {
+      "char": "ｽ",
+      "codepoint": "U+FF7D",
+      "count": 20
+    },
+    {
+      "char": "K",
+      "codepoint": "U+004B",
+      "count": 17
+    },
+    {
+      "char": "a",
+      "codepoint": "U+0061",
+      "count": 16
+    },
+    {
+      "char": "ｰ",
+      "codepoint": "U+FF70",
+      "count": 14
+    },
+    {
+      "char": "ﾄ",
+      "codepoint": "U+FF84",
+      "count": 14
+    },
+    {
+      "char": "ﾚ",
+      "codepoint": "U+FF9A",
+      "count": 9
+    },
+    {
+      "char": "･",
+      "codepoint": "U+FF65",
+      "count": 8
+    },
+    {
+      "char": "c",
+      "codepoint": "U+0063",
+      "count": 7
+    },
+    {
+      "char": "n",
+      "codepoint": "U+006E",
+      "count": 7
+    },
+    {
+      "char": "r",
+      "codepoint": "U+0072",
+      "count": 7
+    },
+    {
+      "char": "v",
+      "codepoint": "U+0076",
+      "count": 7
+    },
+    {
+      "char": "w",
+      "codepoint": "U+0077",
+      "count": 7
+    },
+    {
+      "char": "y",
+      "codepoint": "U+0079",
+      "count": 7
+    },
+    {
+      "char": "ｨ",
+      "codepoint": "U+FF68",
+      "count": 7
+    },
+    {
+      "char": "ﾙ",
+      "codepoint": "U+FF99",
+      "count": 7
+    },
+    {
+      "char": "ﾞ",
+      "codepoint": "U+FF9E",
+      "count": 7
+    },
+    {
+      "char": "/",
+      "codepoint": "U+002F",
+      "count": 6
+    },
+    {
+      "char": "o",
+      "codepoint": "U+006F",
+      "count": 6
+    },
+    {
+      "char": "t",
+      "codepoint": "U+0074",
+      "count": 6
+    },
+    {
+      "char": "e",
+      "codepoint": "U+0065",
+      "count": 5
+    },
+    {
+      "char": "i",
+      "codepoint": "U+0069",
+      "count": 5
+    },
+    {
+      "char": "k",
+      "codepoint": "U+006B",
+      "count": 5
+    },
+    {
+      "char": "u",
+      "codepoint": "U+0075",
+      "count": 5
+    },
+    {
+      "char": "ﾘ",
+      "codepoint": "U+FF98",
+      "count": 4
+    },
+    {
+      "char": "(",
+      "codepoint": "U+0028",
+      "count": 3
+    },
+    {
+      "char": ")",
+      "codepoint": "U+0029",
+      "count": 3
+    },
+    {
+      "char": "Y",
+      "codepoint": "U+0059",
+      "count": 3
+    },
+    {
+      "char": "f",
+      "codepoint": "U+0066",
+      "count": 3
+    },
+    {
+      "char": "ｧ",
+      "codepoint": "U+FF67",
+      "count": 3
+    },
+    {
+      "char": "ﾐ",
+      "codepoint": "U+FF90",
+      "count": 3
+    },
+    {
+      "char": "ﾓ",
+      "codepoint": "U+FF93",
+      "count": 3
+    },
+    {
+      "char": "ﾗ",
+      "codepoint": "U+FF97",
+      "count": 3
+    },
+    {
+      "char": "ﾝ",
+      "codepoint": "U+FF9D",
+      "count": 3
+    },
+    {
+      "char": "g",
+      "codepoint": "U+0067",
+      "count": 2
+    },
+    {
+      "char": "l",
+      "codepoint": "U+006C",
+      "count": 2
+    },
+    {
+      "char": "ｬ",
+      "codepoint": "U+FF6C",
+      "count": 2
+    },
+    {
+      "char": "ｮ",
+      "codepoint": "U+FF6E",
+      "count": 2
+    },
+    {
+      "char": "ﾀ",
+      "codepoint": "U+FF80",
+      "count": 2
+    },
+    {
+      "char": "ﾅ",
+      "codepoint": "U+FF85",
+      "count": 2
+    },
+    {
+      "char": "ﾜ",
+      "codepoint": "U+FF9C",
+      "count": 2
+    },
+    {
+      "char": ":",
+      "codepoint": "U+003A",
+      "count": 1
+    },
+    {
+      "char": "Q",
+      "codepoint": "U+0051",
+      "count": 1
+    },
+    {
+      "char": "^",
+      "codepoint": "U+005E",
+      "count": 1
+    },
+    {
+      "char": "h",
+      "codepoint": "U+0068",
+      "count": 1
+    },
+    {
+      "char": "徘",
+      "codepoint": "U+5F98",
+      "count": 1
+    },
+    {
+      "char": "ｭ",
+      "codepoint": "U+FF6D",
+      "count": 1
+    },
+    {
+      "char": "ｱ",
+      "codepoint": "U+FF71",
+      "count": 1
+    },
+    {
+      "char": "ｳ",
+      "codepoint": "U+FF73",
+      "count": 1
+    },
+    {
+      "char": "ｷ",
+      "codepoint": "U+FF77",
+      "count": 1
+    },
+    {
+      "char": "ｸ",
+      "codepoint": "U+FF78",
+      "count": 1
+    },
+    {
+      "char": "ｺ",
+      "codepoint": "U+FF7A",
+      "count": 1
+    },
+    {
+      "char": "ｻ",
+      "codepoint": "U+FF7B",
+      "count": 1
+    },
+    {
+      "char": "ﾊ",
+      "codepoint": "U+FF8A",
+      "count": 1
+    },
+    {
+      "char": "ﾏ",
+      "codepoint": "U+FF8F",
+      "count": 1
+    },
+    {
+      "char": "ﾑ",
+      "codepoint": "U+FF91",
+      "count": 1
+    }
+  ],
+  "charset_entry_count": 1834,
+  "exe": "/home/edo/chn-pm3/reference/dc-game-extracted/PRIMA2.EXE",
+  "section": ".data",
+  "allow_ascii": true,
+  "allow_halfwidth": true
+}

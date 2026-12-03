@@ -1,0 +1,36 @@
+# chn-pm3 分盘管线配置（devdocs/007）
+# active_lang 为默认盘；命令行 --lang zht|zhs（或 --version hant|hans）可覆盖。
+
+active_lang = "zht"
+
+[paths]
+db = "data/text/pm_text.sqlite3"
+font_dir = "reference/dc-game-extracted/FONT"
+font_tc = "reference/fonts/NotoSansTC-Medium.otf"
+font_sc = "/usr/share/fonts/opentype/source-han-cjk/SourceHanSansSC-Medium.otf"
+evx_bins = "reference/dc-text"
+evx_orig = "reference/dc-game-extracted/EVX"
+disc_src = "reference/dc-game"
+disc_out = "out/pm3-zht"
+
+[langs.zht]
+label = "繁體"
+version_aliases = ["hant"]
+text_column = "zh_hant"
+charset = "data/text/charset_zht.json"
+allocation = "data/text/alloc_zht.csv"
+allocation_json = "data/text/alloc_zht.json"
+font_patch_dir = "patches/FONT-zht"
+evx_patch_dir = "patches/EVX-zht"
+labels = "data/text/exe_labels_zht.json"
+
+[langs.zhs]
+label = "簡體"
+version_aliases = ["hans"]
+text_column = "zh_hans"
+charset = "data/text/charset_zhs.json"
+allocation = "data/text/alloc_zhs.csv"
+allocation_json = "data/text/alloc_zhs.json"
+font_patch_dir = "patches/FONT-zhs"
+evx_patch_dir = "patches/EVX-zhs"
+labels = "data/text/exe_labels_zhs.json"

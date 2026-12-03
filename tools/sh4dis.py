@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """解析 flycast sh4_opcode_list.cpp 生成 SH4 反汇编器，解码 refill handler"""
 import re, struct
+from pathlib import Path
 
-SRC = '/home/edo/chn-pm3/work/tmp/gdb-build/flycast/core/hw/sh4/sh4_opcode_list.cpp'
+ROOT = Path(__file__).resolve().parents[1]
+
+SRC = ROOT / 'work/tmp/gdb-build/flycast/core/hw/sh4/sh4_opcode_list.cpp'
 txt = open(SRC).read()
 
 MASKS = {}
@@ -62,7 +65,7 @@ def disasm_full(code_bytes, base):
         res.append((addr, w, name, note))
     return res
 
-code = open('/home/edo/chn-pm3/work/dbg/refill-handler-8c0124f0.bin', 'rb').read()
+code = open(ROOT / 'work/dbg/refill-handler-8c0124f0.bin', 'rb').read()
 print('== refill handler disasm (flycast opcode table) ==')
 lit = {}
 for addr, w, name, note in disasm_full(code, 0x8C0124F0):

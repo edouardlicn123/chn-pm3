@@ -381,7 +381,7 @@ def build_db(rows, files, out_dir, root):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("root", help="repo root (e.g. /home/edo/chn-pm3)")
+    ap.add_argument("root", help="repo root (e.g. .)")
     ap.add_argument("out_dir", help="output directory (e.g. data/text)")
     args = ap.parse_args()
     root = os.path.abspath(args.root)

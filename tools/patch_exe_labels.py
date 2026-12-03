@@ -88,13 +88,25 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="EXE 内嵌 UI 标签等长汉化")
     ap.add_argument("--disc-dir", default=str(DEFAULT_DISC_DIR), help="含 Track5 bin 的盘目录")
     ap.add_argument("--labels", default=str(LABELS))
+    ap.add_argument("--allocation", default=str(ALLOC))
+    ap.add_argument("--font-dir", default=str(FONT_DIR))
+    ap.add_argument("--lang", default=None,
+                    help="按 pm3.toml 取该盘默认分配表/字体/标签")
     ap.add_argument("--only", default=None, help="只处理指定 EXE 文件名")
     ap.add_argument("--write", action="store_true", help="写盘（默认 dry-run）")
     ap.add_argument("--fix-placeholders", action="store_true",
                     help="修复已写入的 0x8181 缺字占位符：用词表译文的正确编码替换含占位符的旧字节")
     args = ap.parse_args()
 
-    enc = SjisEncoder(ALLOC, FONT_DIR)
+    if args.lang:
+        from config import load_config
+        pm3 = load_config()
+        lang = pm3.lang(args.lang)
+        args.allocation = str(pm3.path(lang.allocation))
+        args.font_dir = str(pm3.path(pm3.font_dir))
+        args.labels = str(pm3.path(lang.labels))
+
+    enc = SjisEncoder(Path(args.allocation), Path(args.font_dir))
     cfg = json.loads(Path(args.labels).read_text(encoding="utf-8"))
     labels = cfg["labels"]
     pfixes = cfg.get("placeholder_fixes", {})

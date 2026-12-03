@@ -29,7 +29,7 @@ dreamcast美少女梦工场2+3合集汉化。
 ## 统一文本数据库
 
 - [数据库说明](data/text/README.md)：`data/text/pm_text.sqlite3` 收录 DC 日文（54 文件 / 7,777 单元）、DOS 繁中（264 文件 / 66,268 行）、XP 繁中 PM3（143 文件 / 19,263 单元）三源全部文本，含 JSONL 中间产物、FTS5 全文索引与查询工具。
-- 生成：`python3 tools/export_all_text.py /home/edo/chn-pm3 data/text`
+- 生成：`python3 tools/export_all_text.py . data/text`（在仓库根运行）
 - 查询：`python3 tools/query_text.py stats|search|file|dump`（详见数据库说明）。
 
 **翻译路线（已定）**：直接翻译 DC 日文版，不整段套用 DOS 中文；名词术语从 DOS 版提取。XP 繁中 PM3 作为对齐参照。

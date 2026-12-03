@@ -81,9 +81,7 @@ def build_label_pairs(labels_path: Path, enc: SjisEncoder, to_hans=None):
         except Exception as exc:
             skipped.append((jp, zh, str(exc)))
             continue
-        if len(zb) > len(jb):
-            skipped.append((jp, zh, f"中文 {len(zb)}B > 日文 {len(jb)}B"))
-            continue
+        # 中文更长（半角片假名标签）时由 patch_segment 就地吃掉补格空格，长度不足才命中失败
         pairs.append((jp, jb, zh, zb))
     return pairs, skipped
 
@@ -98,10 +96,18 @@ def patch_segment(seg: bytes, pairs) -> tuple[bytes, int, list]:
             i = out.find(jb, pos)
             if i < 0:
                 break
-            delta = len(jb) - len(zb)
-            out[i:i + len(jb)] = zb + b" " * delta
+            # 半角片假名标签 1 字节/字、中文 2 字节/字：中文更长时吃掉紧随的补格空格
+            grow = len(zb) - len(jb)
+            if grow > 0:
+                pad = out[i + len(jb):i + len(jb) + grow]
+                if pad != b" " * grow:
+                    pos = i + 1
+                    continue
+            else:
+                grow = 0
+            out[i:i + len(jb) + grow] = zb + b" " * max(0, len(jb) + grow - len(zb))
             hits.append(f"{jp}->{zh}")
-            pos = i + len(zb) + delta  # 等长，pos == i + len(jb)
+            pos = i + len(jb) + grow
     assert len(out) == len(seg), "等长约束被破坏"
     return bytes(out), len(hits), hits
 

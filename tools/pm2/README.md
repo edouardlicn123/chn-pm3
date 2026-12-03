@@ -24,7 +24,7 @@ PY=/home/edo/.workbuddy/binaries/python/versions/3.13.12/bin/python3
 ## 1. 快速自检
 
 ```bash
-cd /home/edo/chn-pm3
+cd "$(git rev-parse --show-toplevel)"   # 仓库根
 PY=/home/edo/.workbuddy/binaries/python/versions/3.13.12/bin/python3
 
 # P0-6：字符表 A/B
@@ -48,6 +48,15 @@ $PY tools/pm2/build_pm2_worklist.py
 # 字库图集（默认直接从 CUE/BIN 读取两个 BMP）
 $PY tools/pm2/inspect_pm2_fonts.py
 
+# Phase 3：借用码位分配表（终态规划视图）
+$PY tools/pm2/build_pm2_slot_allocation.py --assume-todo-translated --dry-run
+
+# Phase 3：字模渲染（需要 Pillow，用系统 python3）
+python3 tools/pm2/render_pm2_glyphs.py --dry-run
+
+# Phase 4：译文回填（先 dry-run，再实写）
+$PY tools/pm2/patch_pm2_strings.py --dry-run
+
 # 回归测试
 $PY -m unittest discover -s tools/pm2/tests -v
 ```
@@ -70,6 +79,9 @@ $PY -m unittest discover -s tools/pm2/tests -v
 | 翻译工作清单 | 7,430 行 = 7,352 `todo` + 78 `keep` |
 | DOS↔PM2 对齐候选 | 82 / 7,352（1.12%） |
 | 字体名引用 | EXE 内 `pm2font.bmp`、`pm2font3.bmp` 各 1 处；`pm2font1/2.bmp` 0 处 |
+| 借用码位（终态视图） | 317 个待借字 / 1,776 个可释放原字；**现状可释放 = 0** |
+| 字模墨量（渲后 vs 原图集） | PM2FONT 117.27 / 117.43；PM2FONT3 112.15 / 112.10 |
+| 回填（724 条已译） | 692 写入（226 短扩）/ 32 超长；输出 EXE **1,652,736 B 与原版一致** |
 
 ---
 
@@ -289,6 +301,57 @@ CSV 使用 UTF-8-SIG，便于电子表格直接打开；JSONL 便于脚本消费
 
 ---
 
+### 2.10 `build_pm2_slot_allocation.py`
+
+```bash
+# 现状盘点（不写任何槽位：未译串还占着原字）
+$PY tools/pm2/build_pm2_slot_allocation.py --dry-run
+
+# 终态规划视图（假设 todo 全部翻完，原字可回收）
+$PY tools/pm2/build_pm2_slot_allocation.py --assume-todo-translated \
+    --out-csv data/text/pm2_slot_allocation.csv \
+    --json-out data/text/pm2_slot_allocation.json
+```
+
+产出借用码位分配表：`kind=keep` 用字符自己的槽位，`kind=borrow` 借用一个「所有出现都在已译串
+内」的原字。**污染安全**：烤字资源（`DEFAULT_RESERVED_TEXT`）与 keep 串用到的字永不借出；
+JSON 里的 `codes` 是「字 → SJIS 码」映射，供回填工具编码译文。
+
+坐标一律由**表项号**推导（A 表 64 列、B 表 42 列，块结构不同，不能用 A 的 block/column
+去算 B 的坐标）。
+
+### 2.11 `render_pm2_glyphs.py`
+
+```bash
+$PY tools/pm2/render_pm2_glyphs.py --dry-run
+$PY tools/pm2/render_pm2_glyphs.py --out-dir out/pm2-glyphs
+```
+
+把借用字渲成 16×16 / 20×20 的 4bpp 字模写回两张 BMP，**不扩表**、只改借用格。
+
+- 渲染模型：4× 超采样 → 像素网格吸附（邻域最大值，权重 `--dilate-weight`）→ 硬阈值 +
+  122–255 斜坡量化 → 阈值按原图集墨量自动标定（`--threshold` 可手动覆盖）。
+- 调色板斜坡直接取自图集本身，不引入新灰阶；索引 0 为背景。
+- 输出 `PM2FONT.BMP` / `PM2FONT3.BMP` + `*_borrow_sheet.png` 抽检图 + `render_report.json`。
+- **需要 Pillow**：用系统 `python3`（3.12，自带 PIL 12.x）；3.13 工具链没有 PIL。
+
+### 2.12 `patch_pm2_strings.py`
+
+```bash
+$PY tools/pm2/patch_pm2_strings.py --dry-run
+$PY tools/pm2/patch_pm2_strings.py --out out/pm2/PRIMA2.EXE
+```
+
+把 `pm2_translation.zh_hant` 回填进 `PRIMA2.EXE` 的 `.data`。
+
+- 译文按**借用码**编码，EXE 字符表不动；ASCII/半角假名单字节编码。
+- 策略：`等长 → 译文 + NUL + 填充至原长度`（默认 0x20 空格，`--pad 0x00` 可换成 NUL）；
+  放不下时最多吃 `--max-extension`（默认 3）字节的 NUL 空隙，**绝不移动任何字符串**。
+- 输出 `out/pm2/PRIMA2.EXE` + `*.patch-report.json`（应用数/跳过原因/前后串数）。
+- 自检：回读字节逐条比对（`mismatched` 必须为 0），文件尺寸必须与原版一致。
+
+---
+
 ## 3. 与 PM3 的隔离
 
 - 所有工具在 `tools/pm2/`，不修改 `tools/` 根目录的共享工具。
@@ -296,8 +359,8 @@ CSV 使用 UTF-8-SIG，便于电子表格直接打开；JSONL 便于脚本消费
 - 容量门禁以只读 URI 打开 SQLite：`file:...?mode=ro`。
 - 需要写文本库时，推荐 `data/text/pm2_text.sqlite3`；若写共享 `pm_text.sqlite3`，只操作
   `pm2_*` 表，并且不要使用 PM3 的表名。
-- 未实现 `render_pm2_glyphs.py` / `patch_pm2_*` 的实际回写逻辑；这些属于 Phase 3/4，本
-  目录当前只负责 Phase 0 的可复现探针与 Phase 1 的文本提取。
+- Phase 3/4 的产物一律落在 PM2 专属位置：`data/text/pm2_slot_allocation.*`、`out/pm2-*`、
+  `out/pm2/`；**不写** `patches/`、`out/pm3-*`、`data/text/slot_allocation.csv`（PM3 的）。
 
 ---
 
@@ -314,7 +377,10 @@ $PY -m unittest discover -s tools/pm2/tests -v
 - P0-8 默认统计、minlen=3/4/5、两条解码失败样本、占位符计数；
 - BMP 尺寸/格位/调色板/未用区域/空白字形/PNG 写出；
 - 字体名引用（EXE 与解包树）；
-- 容量门禁：满表 PASS（headroom=0）、多一字 FAIL、ASCII/半角默认排除、保留字并集。
+- 容量门禁：满表 PASS（headroom=0）、多一字 FAIL、ASCII/半角默认排除、保留字并集；
+- 借用码位：槽位唯一、借出的原字不被 keep 串占用、A/B 坐标由表项号推导、译文用字全覆盖；
+- 字模写入：4bpp **自底向上**行序回读一致、借用格以外 0 字节被改、覆盖率→调色板映射；
+- 回填：借用码编码、缺码报错、NUL 空隙计算、写入后字节回读一致且**文件尺寸不变**。
 
 如果 `reference/dc-game-extracted/PATTERN/` 不存在且 CUE/BIN 也不存在，字体相关测试会自动
 跳过；其余测试仍可运行。

@@ -53,28 +53,50 @@ class Slot:
         return bytes((self.code >> 8, self.code & 0xFF))
 
 
+#: MS cp932 未定义、但 DC 字库仍各占一个单元的 NEC 原版字符（按码序插回）
+EXT_HOLE_CODES = (0xEEED, 0xEEEE)
+
+
 def enumerate_cp932_kanji_codes() -> Tuple[List[int], List[int]]:
-    """返回 (ZN1 区, ZN2 区) 的汉字码，按码位序排列。
+    """返回 (ZN1 区, ZN2 区) 的码位，按码位序排列。
 
     2026-11-30 实证修正：GFT 分册只收 JIS X 0208 汉字行（lead 0x88-0x9F + 0xE0-0xFC），
-    符号区的拟汉字（如 0x8157「仝」）与 IBM 扩展尾段不在字库内。
+    符号区的拟汉字（如 0x8157「仝」）与 IBM 扩展尾段（0xFA40+）不在字库内。
     旧版把 0x81-0xA0 全域的汉字码混入，导致全部槽位映射 +1 漂移。
+
+    2026-12-03 实证修正（状态栏「道檔 / 信嚙度」事故）：ext 区并非只收汉字。
+    NEC-IBM 扩展区里的 48 个兼容表意字（U+FA0E 﨎、U+FA11 﨑、U+2170 ⅰ 等）
+    与 0xEEED/0xEEEE 这两个空位在字库里都占单元；过滤它们会让其后全部槽位
+    前移（德 0xED9E 前移 4、賴 0xEE92 前移 22），字形写到错误单元。
+    实证：ZN2 count=3766 = 主区剩余 1410 + ext 2356；ext 末 4 单元
+    3762..3765 的字形依次为 ￢ ￤ ＇ ＂，即 0xEEF9..0xEEFC。
     """
     main: List[int] = []
-    ext: List[int] = []
-    for lo, hi, out, codec in ((0x88, 0xA0, main, "shift_jis"),
-                               (0xE0, 0xFD, ext, "cp932")):
-        for b1 in range(lo, hi):
-            for b2 in range(0x40, 0xFD):
-                if b2 == 0x7F:
-                    continue
-                code = (b1 << 8) | b2
-                try:
-                    ch = bytes((b1, b2)).decode(codec)
-                except UnicodeDecodeError:
-                    continue
-                if _is_kanji(ch):
-                    out.append(code)
+    ext: List[int] = list(EXT_HOLE_CODES)
+    for b1 in range(0x88, 0xA0):
+        for b2 in range(0x40, 0xFD):
+            if b2 == 0x7F:
+                continue
+            code = (b1 << 8) | b2
+            try:
+                ch = bytes((b1, b2)).decode("shift_jis")
+            except UnicodeDecodeError:
+                continue
+            if _is_kanji(ch):
+                main.append(code)
+    for b1 in range(0xE0, 0xEF):
+        for b2 in range(0x40, 0xFD):
+            if b2 == 0x7F:
+                continue
+            code = (b1 << 8) | b2
+            if code in EXT_HOLE_CODES:
+                continue
+            try:
+                bytes((b1, b2)).decode("cp932")
+            except UnicodeDecodeError:
+                continue
+            ext.append(code)
+    ext.sort()
     return main, ext
 
 
@@ -155,14 +177,18 @@ class SlotMap:
                     raise RuntimeError(
                         f"{book} count={info['count']} 与预期 {exp} 不符")
                 for idx, code in enumerate(codes):
-                    ch = bytes((code >> 8, code & 0xFF)).decode(
-                        "shift_jis" if code < 0xE000 else "cp932")
+                    try:
+                        ch = bytes((code >> 8, code & 0xFF)).decode(
+                            "shift_jis" if code < 0xE000 else "cp932")
+                    except UnicodeDecodeError:
+                        # 0xEEED/0xEEEE：字库占位但 cp932 无对应字符
+                        ch = "\ufffd"
                     slot = Slot(code=code, book=book, index=idx, char=ch)
                     self.slots.append(slot)
                     # 同一字号内码唯一；跨字号共享同一 code，只登记一次映射
                     if code not in self.code_to_slot:
                         self.code_to_slot[code] = slot
-                    if prefix == self.prefixes[0]:
+                    if prefix == self.prefixes[0] and ch != "\ufffd":
                         self.char_to_slots.setdefault(ch, []).append(slot)
 
         self.slots.sort(key=lambda s: s.code)

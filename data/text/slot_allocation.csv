@@ -233,7 +233,7 @@
 讓,keep,e6a8,H24ZN2,2641,讓,original,95,data/text/corpus_zh_hant.txt
 让,borrow,8dee,H24ZN1,1019,咋,ttf:required,95,data/text/corpus_zh_hans.txt
 完,keep,8aae,H24ZN1,391,完,original,94,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
-德,keep,ed9e,H24ZN2,3479,德,original,94,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
+德,keep,ed9e,H24ZN2,3483,德,original,94,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
 父,keep,9583,H24ZN1,2416,父,original,94,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
 害,keep,8a51,H24ZN1,299,害,original,92,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
 活,keep,8a88,H24ZN1,353,活,original,92,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
@@ -579,7 +579,7 @@
 暱,borrow,92dd,H24ZN1,1942,吊,ttf:required,28,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
 決,keep,8c88,H24ZN1,729,決,original,28,data/text/corpus_zh_hant.txt
 穿,keep,90fa,H24ZN1,1595,穿,original,28,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
-黑,keep,eeec,H24ZN2,3715,黑,original,28,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
+黑,keep,eeec,H24ZN2,3749,黑,original,28,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
 勝,keep,8f9f,H24ZN1,1316,勝,original,27,data/text/corpus_zh_hant.txt
 处,borrow,92f2,H24ZN1,1963,梯,ttf:required,27,data/text/corpus_zh_hans.txt
 胜,borrow,92f5,H24ZN1,1966,禎,ttf:required,27,data/text/corpus_zh_hans.txt
@@ -648,7 +648,7 @@
 继,borrow,94ee,H24ZN1,2335,誹,ttf:required,22,data/text/corpus_zh_hans.txt
 至,keep,8e8a,H24ZN1,1107,至,original,22,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
 被,keep,94ed,H24ZN1,2334,被,original,22,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
-賴,keep,ee92,H24ZN2,3637,賴,original,22,data/text/corpus_zh_hant.txt
+賴,keep,ee92,H24ZN2,3659,賴,original,22,data/text/corpus_zh_hant.txt
 赖,borrow,94f3,H24ZN1,2340,樋,ttf:required,22,data/text/corpus_zh_hans.txt
 通,keep,92ca,H24ZN1,1923,通,original,22,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
 除,keep,8f9c,H24ZN1,1313,除,original,22,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
@@ -1277,7 +1277,7 @@
 器,keep,8aed,H24ZN1,454,器,original,4,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
 嚇,keep,8a64,H24ZN1,318,嚇,original,4,data/text/corpus_zh_hant.txt
 堕,keep,91c2,H24ZN1,1727,堕,original,4,data/text/corpus_zh_hans.txt
-增,keep,ed81,H24ZN2,3451,增,original,4,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
+增,keep,ed81,H24ZN2,3454,增,original,4,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
 墮,keep,9ad6,H24ZN2,431,墮,original,4,data/text/corpus_zh_hant.txt
 备,borrow,9b70,H24ZN2,518,孅,ttf:required,4,data/text/corpus_zh_hans.txt
 夫,keep,9576,H24ZN1,2404,夫,original,4,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
@@ -1353,7 +1353,7 @@
 猜,keep,e0c8,H24ZN2,1545,猜,original,4,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
 珠,keep,8eec,H24ZN1,1205,珠,original,4,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
 琢,keep,91f4,H24ZN1,1777,琢,original,4,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
-琦,keep,ee4b,H24ZN2,3579,琦,original,4,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
+琦,keep,ee4b,H24ZN2,3589,琦,original,4,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
 甄,keep,e14a,H24ZN2,1608,甄,original,4,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
 田,keep,9363,H24ZN1,2009,田,original,4,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
 疲,keep,94e6,H24ZN1,2327,疲,original,4,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
@@ -1486,7 +1486,7 @@
 賞,keep,8fdc,H24ZN1,1377,賞,original,3,data/text/corpus_zh_hant.txt
 贼,borrow,9cfa,H24ZN2,843,戌,ttf:required,3,data/text/corpus_zh_hans.txt
 赏,borrow,9cfc,H24ZN2,845,戛,ttf:required,3,data/text/corpus_zh_hans.txt
-赶,keep,ee94,H24ZN2,3639,赶,original,3,data/text/corpus_zh_hans.txt
+赶,keep,ee94,H24ZN2,3661,赶,original,3,data/text/corpus_zh_hans.txt
 趕,borrow,9d40,H24ZN2,846,戞,ttf:required,3,data/text/corpus_zh_hant.txt
 輩,keep,9479,H24ZN1,2219,輩,original,3,data/text/corpus_zh_hant.txt
 輪,keep,97d6,H24ZN1,2875,輪,original,3,data/text/corpus_zh_hant.txt
@@ -1591,7 +1591,7 @@
 怒,keep,937b,H24ZN1,2033,怒,original,2,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
 怨,keep,8985,H24ZN1,162,怨,original,2,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
 恢,keep,89f8,H24ZN1,277,恢,original,2,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
-悅,keep,eda1,H24ZN2,3482,悅,original,2,data/text/corpus_zh_hant.txt
+悅,keep,eda1,H24ZN2,3486,悅,original,2,data/text/corpus_zh_hant.txt
 悍,keep,9c9b,H24ZN2,748,悍,original,2,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
 悔,keep,89f7,H24ZN1,276,悔,original,2,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
 悟,keep,8ce5,H24ZN1,822,悟,original,2,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
@@ -1640,7 +1640,7 @@
 梨,keep,979c,H24ZN1,2817,梨,original,2,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
 横,keep,89a1,H24ZN1,190,横,original,2,data/text/corpus_zh_hans.txt
 樹,keep,8ef7,H24ZN1,1216,樹,original,2,data/text/corpus_zh_hant.txt
-橫,keep,edd2,H24ZN2,3527,橫,original,2,data/text/corpus_zh_hant.txt
+橫,keep,edd2,H24ZN2,3535,橫,original,2,data/text/corpus_zh_hant.txt
 欠,keep,8c87,H24ZN1,728,欠,original,2,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
 殊,keep,8eea,H24ZN1,1203,殊,original,2,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
 段,keep,9269,H24ZN1,1827,段,original,2,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
@@ -1707,7 +1707,7 @@
 繁,keep,94c9,H24ZN1,2298,繁,original,2,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
 编,borrow,9dde,H24ZN2,1003,昃,ttf:required,2,data/text/corpus_zh_hans.txt
 缺,keep,e39e,H24ZN2,2067,缺,original,2,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
-羡,keep,ee74,H24ZN2,3613,羡,original,2,data/text/corpus_zh_hans.txt
+羡,keep,ee74,H24ZN2,3630,羡,original,2,data/text/corpus_zh_hans.txt
 群,keep,8c51,H24ZN1,675,群,original,2,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
 羨,keep,9141,H24ZN1,1599,羨,original,2,data/text/corpus_zh_hant.txt
 耕,keep,8d6b,H24ZN1,889,耕,original,2,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
@@ -1724,7 +1724,7 @@
 臨,keep,97d5,H24ZN1,2874,臨,original,2,data/text/corpus_zh_hant.txt
 芒,keep,e48a,H24ZN2,2235,芒,original,2,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
 草,keep,9190,H24ZN1,1677,草,original,2,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
-菇,keep,ee79,H24ZN2,3617,菇,original,2,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
+菇,keep,ee79,H24ZN2,3635,菇,original,2,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
 营,borrow,9de1,H24ZN2,1006,昵,ttf:required,2,data/text/corpus_zh_hans.txt
 蒙,keep,96d6,H24ZN1,2687,蒙,original,2,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
 虎,keep,8cd5,H24ZN1,806,虎,original,2,data/text/corpus_zh_hans.txt|data/text/corpus_zh_hant.txt
@@ -1814,7 +1814,7 @@
 孫,keep,91b7,H24ZN1,1716,孫,original,1,data/text/corpus_zh_hant.txt
 宠,borrow,9eb7,H24ZN2,1152,楾,ttf:required,1,data/text/corpus_zh_hans.txt
 宽,borrow,9eb9,H24ZN2,1154,椹,ttf:required,1,data/text/corpus_zh_hans.txt
-寬,keep,ed8e,H24ZN2,3464,寬,original,1,data/text/corpus_zh_hant.txt
+寬,keep,ed8e,H24ZN2,3467,寬,original,1,data/text/corpus_zh_hant.txt
 寵,keep,929e,H24ZN1,1879,寵,original,1,data/text/corpus_zh_hant.txt
 尘,borrow,9ec8,H24ZN2,1169,槓,ttf:required,1,data/text/corpus_zh_hans.txt
 尝,borrow,9ec9,H24ZN2,1170,榾,ttf:required,1,data/text/corpus_zh_hans.txt

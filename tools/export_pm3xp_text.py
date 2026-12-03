@@ -14,6 +14,7 @@ import glob
 import json
 import os
 import re
+from pathlib import Path
 
 CJK = re.compile(r"[\u4e00-\u9fff\u3400-\u4dbf]")
 
@@ -48,10 +49,14 @@ def is_keep(seg, text):
     return len(seg) >= 2 and all(0x20 <= b <= 0x7e or b in (9, 10, 13, 0x1b) for b in seg)
 
 
-def main(root="/home/edo/chn-pm3", outdir=None):
-    outdir = outdir or os.path.join(root, "data/text")
-    os.makedirs(outdir, exist_ok=True)
-    src = os.path.join(root, "reference/pm3xp-text")
+def main(root=None, outdir=None):
+    if root is None:
+        root = Path(__file__).resolve().parents[1]
+    else:
+        root = Path(root)
+    outdir = outdir or root / "data/text"
+    outdir.mkdir(parents=True, exist_ok=True)
+    src = root / "reference/pm3xp-text"
     rows = []
     stats = {"files": 0, "segments": 0, "cjk": 0}
     for path in sorted(glob.glob(os.path.join(src, "*.EVX.bin"))):
@@ -99,4 +104,4 @@ def text_display_safe(text):
 
 if __name__ == "__main__":
     import sys
-    main(sys.argv[1] if len(sys.argv) > 1 else "/home/edo/chn-pm3")
+    main(sys.argv[1] if len(sys.argv) > 1 else None)

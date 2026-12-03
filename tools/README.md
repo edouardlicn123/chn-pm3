@@ -18,6 +18,11 @@ PY=/home/edo/.workbuddy/binaries/python/versions/3.13.12/bin/python3
 
 | 工具 | 用途 |
 |---|---|
+| `config.py`（配 `pm3.toml`） | 分盘配置层：active_lang、每盘 charset/分配表/字体/补丁/标签路径 |
+| `charset_lib.py` / `build_charset.py` | 冻结字符集定义与 manifest 生成（繁盘 标准表∪日语残留∪例外） |
+| `t2z_convert.py` | 全量译文繁体化整理（OpenCC s2tw + 词表，差异报告 + 入库） |
+| `alloc_full.py` | 全量预分配（原生槽优先 → 空白 donor → 噪声；断言一槽一字） |
+| `gate_charset.py` | 字符集门禁：manifest/分配表/译文/标签/字形全量对齐，越界退出 1 |
 | `extract_dc_disc.py` | 从 DC 镜像按 manifest 提取文件 |
 | `extract_dc_evx.py` | 解压 ABP_/EVX0 容器；提供 `decompress()` 给其他工具复用 |
 | `extract_pm3_images.py` | 从 DC 镜像与 XP FPA 提取全部图片资源到 `pm3source/pics/`（BMP 转换、WIC 解压、生成 INDEX） |
@@ -143,3 +148,4 @@ $PY tools/audit/borrow_code_consistency.py --limit 40
 2. 这些脚本默认路径均相对项目根目录；不要在工具里写死 `/home/edo/chn-pm3`。
 3. 修改任何审计工具后，至少跑一次 `--help` 和对应 smoke test。
 4. `tools/audit/` 是新规范化目录；`work/dbg/` 中的同名 `.py` 是历史一次性脚本，保留作为取证记录但不再维护。
+5. 分盘构建（devdocs/007）用 `--lang zht|zhs`；`SjisEncoder` 对登记在 `pm3.toml` 的分配表自动加载冻结集，越界字直接报错。全量校验跑 `tools/gate_charset.py --lang zht`。

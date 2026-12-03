@@ -1,6 +1,6 @@
 {
-  "jsonl": "/home/edo/chn-pm3/data/text/pm2_text.jsonl",
-  "exe": "/home/edo/chn-pm3/reference/dc-game-extracted/PRIMA2.EXE",
+  "jsonl": "./data/text/pm2_text.jsonl",
+  "exe": "./reference/dc-game-extracted/PRIMA2.EXE",
   "units": {
     "unit_count": 8682,
     "class_counts": {

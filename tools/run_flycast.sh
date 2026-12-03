@@ -13,9 +13,17 @@ fi
 
 export DISPLAY="${DISPLAY:-:0}"
 
-# 当前指向 C 盘（UI 标签中文版，2026-12-02 用户切换）：
-#   A 盘基线   = out/pm3-hant
-#   B 盘对照   = out/pm3-hant-ui-dev/b-font-orig（字库原版）
-#   C 盘最新   = out/pm3-hant-ui-dev/c-ui-labels（+73 容器状态标签中文）
-exec /home/edo/flycast-app/usr/bin/flycast \
-    "$ROOT/out/pm3-hant-ui-dev/c-ui-labels/Princess Maker Collection (Japan).cue" "$@"
+# 用法：
+#   tools/run_flycast.sh [镜像目录或 .cue] [flycast 额外参数...]
+#   A 盘基线 = out/pm3-hant   B 盘对照 = out/pm3-hant-ui-dev/b-font-orig
+#   C 盘含 UI 标签 = out/pm3-hant-ui-dev/c-ui-labels
+#   繁盘标准制 = out/pm3-zht（默认）
+DEFAULT_CUE="$ROOT/out/pm3-zht/Princess Maker Collection (Japan).cue"
+CUE="$DEFAULT_CUE"
+if [ $# -gt 0 ]; then
+    case "$1" in
+        *.cue) CUE="$1"; shift ;;
+        */)    CUE="$1/Princess Maker Collection (Japan).cue"; shift ;;
+    esac
+fi
+exec /home/edo/flycast-app/usr/bin/flycast "$CUE" "$@"

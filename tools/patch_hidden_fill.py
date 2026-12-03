@@ -241,9 +241,17 @@ def main() -> None:
                     help="容器准入：可验证匹配段数下限")
     ap.add_argument("--min-matched", type=float, default=0.80)
     ap.add_argument("--min-fuzzy", type=float, default=0.65)
-    ap.add_argument("--only-idx", type=int, default=-1)
+    ap.add_argument("--only-idx", default="", help="容器号，逗号分隔；空=全部")
+    ap.add_argument("--force-keys", default="",
+                    help="强制重填段 key（container:kept 逗号分隔；绕过 already-zh 判定）")
     ap.add_argument("-w", "--write", action="store_true")
     args = ap.parse_args()
+
+    force_keys = set()
+    for kv in filter(None, (s.strip() for s in args.force_keys.split(","))):
+        ci, ki = kv.split(":")
+        force_keys.add((int(ci), int(ki)))
+    only_idxs = {int(x) for x in args.only_idx.split(",") if x.strip()} or None
 
     to_hans = None
     if args.version == "hans":
@@ -302,9 +310,11 @@ def main() -> None:
     db_updates = {}    # id -> (applied, reason)
 
     new_containers = {}  # idx -> (h, nh, blob, declared, new_raw)
+    processed = set()
     for idx, h in enumerate(hits):
-        if args.only_idx >= 0 and idx != args.only_idx:
+        if only_idxs is not None and idx not in only_idxs:
             continue
+        processed.add(idx)
         nh = hits[idx + 1] if idx + 1 < len(hits) else len(reg)
         chunk = bytes(reg[h:nh])
         if h in meta_offs:
@@ -352,7 +362,7 @@ def main() -> None:
             if status == "xp-only":
                 db_updates[rid] = (0, "xp-only")
                 continue
-            if status == "dc-only" or not zh_hant or not zh_hant.strip():
+            if not zh_hant or not zh_hant.strip():
                 db_updates[rid] = (0, "no-xp-translation")
                 miss_rows.append((idx, kept_idx, raw_idx, xp_file, status, score,
                                   "no-xp-translation", ja_text, zh_hant))
@@ -360,7 +370,8 @@ def main() -> None:
                 continue
             # 人工判定优先：bad 直接弃用；ok 信任人工、绕过分数与文本证据闸
             # （机械闸——控制码指纹/长度/编码——仍然全部生效）
-            vd = verdicts.get((idx, kept_idx))
+            # dc-only + DB 人工译文（无 XP 对照）同按 ok 处理。
+            vd = "ok" if status == "dc-only" else verdicts.get((idx, kept_idx))
             if vd == "bad":
                 db_updates[rid] = (0, "verdict-bad")
                 miss_rows.append((idx, kept_idx, raw_idx, xp_file, status, score,
@@ -390,7 +401,7 @@ def main() -> None:
                 continue
             seg = all_segs[raw_idx]
             decoded = seg.decode("cp932", "replace")
-            if decoded != ja_text:
+            if decoded != ja_text and (idx, kept_idx) not in force_keys:
                 bh, bt = borrow_hits(seg, alloc)
                 norm = lambda t: re.sub(r"[\s\u3000]+", "", t or "")
                 has_kana = bool(re.search(r"[\u3040-\u30ff]", decoded))
@@ -515,7 +526,7 @@ def main() -> None:
 
     # ---------- 写回 ----------
     if args.write and new_containers:
-        bak = ROOT / f"work/dbg/Track5-before-hidden-fill-{__import__('time').strftime('%m%d-%H%M')}.bin"
+        bak = ROOT / f"work/dbg/Track5-before-hidden-fill-{__import__('time').strftime('%m%d-%H%M%S')}.bin"
         import shutil
         shutil.copy2(disc, bak)
         print(f"已备份原镜像 -> {bak}")
@@ -543,7 +554,11 @@ def main() -> None:
             con.execute("ALTER TABLE hidden_seg_map ADD COLUMN applied INTEGER")
         if "skip_reason" not in cols:
             con.execute("ALTER TABLE hidden_seg_map ADD COLUMN skip_reason TEXT")
-        con.execute("UPDATE hidden_seg_map SET applied=NULL, skip_reason=NULL")
+        if processed:
+            con.execute(
+                "UPDATE hidden_seg_map SET applied=NULL, skip_reason=NULL "
+                f"WHERE container_idx IN ({','.join('?' * len(processed))})",
+                tuple(sorted(processed)))
         con.executemany(
             "UPDATE hidden_seg_map SET applied=?, skip_reason=? WHERE id=?",
             [(v[0], v[1], k) for k, v in db_updates.items()])

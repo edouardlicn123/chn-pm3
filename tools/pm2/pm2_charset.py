@@ -65,12 +65,25 @@ def selected_tables(name: str) -> list[str]:
     return ["A", "B"] if name == "both" else [name.upper()]
 
 
+def cell_coords(index: int) -> tuple[int, int, int, int]:
+    """Cell coordinates of a table index in both atlases.
+
+    Table A holds 64 characters per block, table B holds 42, so the block of
+    a character differs between the two tables even though the sequence is
+    identical.  The coordinates are therefore derived from the index.
+    """
+    ax = index % CHARSET_A.columns * CHARSET_A.cell_size
+    ay = index // CHARSET_A.columns * CHARSET_A.cell_size
+    bx = index % CHARSET_B.columns * CHARSET_B.cell_size
+    by = index // CHARSET_B.columns * CHARSET_B.cell_size
+    return ax, ay, bx, by
+
+
 def entry_rows(tables: dict) -> list[dict]:
     rows = []
     for table in tables.values():
         for entry in table.entries:
-            ax, ay = entry.coord(CHARSET_A)
-            bx, by = entry.coord(CHARSET_B)
+            ax, ay, bx, by = cell_coords(entry.index)
             rows.append(
                 {
                     "table": table.name,

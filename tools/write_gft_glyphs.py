@@ -32,6 +32,7 @@ import csv
 import hashlib
 import sys
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 from typing import Dict, List, Tuple
 
@@ -65,7 +66,7 @@ PREFIXES = ("H24", "M24", "M22", "N24", "G32")
 def render_char(ch: str, font_path: str, cell_h: int, threshold: int) -> bytes:
     """渲染单字为 1bit 位图（行优先、每行整字节、MSB 在前），返回原始字节。"""
     px, w, h = SIZE_SPEC[cell_h]
-    font = ImageFont.truetype(font_path, px * UPSCALE)
+    font = _font(font_path, px * UPSCALE)
     img = Image.new("L", (w * UPSCALE, h * UPSCALE), 255)
     d = ImageDraw.Draw(img)
     b = font.getbbox(ch)
@@ -87,6 +88,21 @@ def render_char(ch: str, font_path: str, cell_h: int, threshold: int) -> bytes:
     return bytes(out)
 
 
+@lru_cache(maxsize=16)
+def _font(path: str, size: int) -> ImageFont.FreeTypeFont:
+    return ImageFont.truetype(path, size)
+
+
+@lru_cache(maxsize=64)
+def _tofu(font_path: str, cell_h: int, threshold: int) -> bytes:
+    """字体缺字时的 .notdef 位图（用私用区 U+E000 探测）。"""
+    return render_char(chr(0xE000), font_path, cell_h, threshold)
+
+
+def is_tofu(glyph: bytes, font_path: str, cell_h: int, threshold: int) -> bool:
+    return glyph == _tofu(font_path, cell_h, threshold)
+
+
 def glyph_to_bits(data: bytes, width: int, height: int) -> List[List[int]]:
     stride = (width + 7) // 8
     rows = []
@@ -105,27 +121,29 @@ def ink_ratio(bits: List[List[int]]) -> float:
 # ---------------------------------------------------------------------------
 
 @dataclass(frozen=True)
-class BorrowEntry:
+class GlyphEntry:
     char: str
+    kind: str
     code: int
     index_h24: int
     original_char: str
     glyph_source: str
 
 
-def load_allocation(csv_path: Path) -> List[BorrowEntry]:
-    entries: List[BorrowEntry] = []
+def load_allocation(csv_path: Path, all_chars: bool = False) -> List[GlyphEntry]:
+    entries: List[GlyphEntry] = []
     with open(csv_path, encoding="utf-8-sig", newline="") as fh:
         for row in csv.DictReader(fh):
-            if row["kind"] != "borrow":
+            if not all_chars and row["kind"] != "borrow":
                 continue
-            entries.append(BorrowEntry(
-                char=row["char"], code=int(row["sjis_code"], 16),
+            entries.append(GlyphEntry(
+                char=row["char"], kind=row["kind"],
+                code=int(row["sjis_code"], 16),
                 index_h24=int(row["glyph_index"]),
                 original_char=row["original_char"],
                 glyph_source=row["glyph_source"]))
     if not entries:
-        raise SystemExit("错误: 分配表中没有 borrow 行")
+        raise SystemExit("错误: 分配表中没有可写入的字形")
     return entries
 
 
@@ -208,18 +226,41 @@ def save_sheet(chars: List[str], rendered: Dict[str, bytes],
 # ---------------------------------------------------------------------------
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="TTF 字形写入 GFT 借用槽位")
+    ap = argparse.ArgumentParser(description="TTF 字形写入 GFT 槽位")
     ap.add_argument("--allocation", default="data/text/slot_allocation.csv")
     ap.add_argument("--font-dir", default="reference/dc-game-extracted/FONT")
     ap.add_argument("--out-dir", default="patches/FONT")
-    ap.add_argument("--font", default=DEFAULT_FONT)
+    ap.add_argument("--lang", default=None,
+                    help="按 pm3.toml 取该盘默认分配表/字体/输出目录")
+    ap.add_argument("--all-chars", action="store_true",
+                    help="写入分配表全部字（冻结集全量重制），默认只写 borrow")
+    ap.add_argument("--font", default=None)
+    ap.add_argument("--fallback-font", default=None,
+                    help="主字体缺字时的后备字体（缺字为日文专用形时用）")
     ap.add_argument("--threshold", type=int, default=DEFAULT_THRESHOLD)
     ap.add_argument("--only-chars", default="",
                     help="只处理这些字符（调试用），如 '妳爸說'")
     ap.add_argument("--sheet", default="work/fontcmp/borrow_sheet.png")
+    ap.add_argument("--sheet-limit", type=int, default=480)
     args = ap.parse_args()
 
-    entries = load_allocation(Path(args.allocation))
+    font_path = args.font
+    fallback_path = args.fallback_font
+    if args.lang:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from config import load_config
+        cfg = load_config()
+        lang = cfg.lang(args.lang)
+        args.allocation = str(cfg.path(lang.allocation))
+        args.out_dir = str(cfg.path(lang.font_patch_dir))
+        args.font_dir = str(cfg.path(cfg.font_dir))
+        font_path = font_path or str(cfg.path(cfg.font_tc))
+        if fallback_path is None and lang.code == "zht":
+            sc = cfg.path(cfg.font_sc)
+            fallback_path = str(sc) if sc.exists() else None
+    font_path = font_path or DEFAULT_FONT
+
+    entries = load_allocation(Path(args.allocation), args.all_chars)
     if args.only_chars:
         keep = set(args.only_chars)
         entries = [e for e in entries if e.char in keep]
@@ -228,19 +269,69 @@ def main() -> None:
     font_dir = Path(args.font_dir)
     out_dir = Path(args.out_dir)
 
+    # 分配表 index 与码位序列必须同代：索引若按旧枚举（漏 NEC-IBM 区
+    # 兼容表意字/EEED/EEEE）计算会整体前移，写入错误字形（009 §9.5）。
+    for e in entries:
+        expect = zn1.get(e.code, zn2.get(e.code))
+        if expect is None:
+            raise SystemExit(f"{e.char!r}: 码 {e.code:04x} 不在字库序列")
+        if expect != e.index_h24:
+            raise SystemExit(
+                f"{e.char!r} 码 {e.code:04x}: 分配表 glyph_index="
+                f"{e.index_h24}，字库序列为 {expect}；分配表与枚举不同代，"
+                f"请重跑 tools/alloc_full.py")
+
     # 1. 渲染（按 cell 高度各渲染一份）
     rendered: Dict[Tuple[str, int], bytes] = {}
     ink_stats: Dict[int, List[float]] = {24: [], 22: [], 32: []}
     problems: List[str] = []
+    preserved: List[str] = []      # 主字体缺字且为原生字：保留原版日文字形
+    preserve_blank: List[str] = [] # 保留原版但原版字形也为空（与改动前一致）
+    fallback_used: List[str] = []  # 主字体缺字：用后备字体渲染
     for e in entries:
+        use_font = font_path
+        proto = None
+        try:
+            proto = render_char(e.char, font_path, 24, args.threshold)
+        except ValueError as exc:
+            problems.append(f"{e.char!r}: {exc}")
+            continue
+        if is_tofu(proto, font_path, 24, args.threshold):
+            if e.kind != "borrow":
+                # 原生字缺字 = 日文专用形；保留原版字形，避免日文残留显示空框
+                preserved.append(e.char)
+                idx = zn1.get(e.code, zn2.get(e.code))
+                if idx is not None:
+                    book = font_dir / f"H24{'ZN1' if e.code in zn1 else 'ZN2'}.GFT"
+                    with open(book, "rb") as fh:
+                        fh.seek(16 + idx * 72)
+                        if not any(fh.read(72)):
+                            preserve_blank.append(e.char)
+                continue
+            fb = None
+            if fallback_path:
+                try:
+                    candidate = render_char(e.char, fallback_path, 24, args.threshold)
+                    if not is_tofu(candidate, fallback_path, 24, args.threshold):
+                        fb = candidate
+                except ValueError:
+                    pass
+            if fb is None:
+                problems.append(f"{e.char!r}: 主/后备字体均缺字，借字无法渲染")
+                continue
+            use_font = fallback_path
+            fallback_used.append(e.char)
         for cell_h in (24, 22, 32):
             try:
-                g = render_char(e.char, args.font, cell_h, args.threshold)
+                g = render_char(e.char, use_font, cell_h, args.threshold)
             except ValueError as exc:
                 problems.append(f"{e.char!r}: {exc}")
                 continue
             if not any(g):
                 problems.append(f"{e.char!r}: 渲染结果全空 (cell_h={cell_h})")
+                continue
+            if is_tofu(g, use_font, cell_h, args.threshold):
+                problems.append(f"{e.char!r}: 后备字体仍缺字 (cell_h={cell_h})")
                 continue
             bits = glyph_to_bits(g, SIZE_SPEC[cell_h][1], SIZE_SPEC[cell_h][2])
             r = ink_ratio(bits)
@@ -288,6 +379,17 @@ def main() -> None:
                 all_ok = False
 
     # 3. 统计与样张
+    print("\n=== 字形来源 ===")
+    print(f"  主字体   : {font_path}")
+    print(f"  后备字体 : {fallback_path}")
+    print(f"  渲染字数 : {len({c for c, _ in rendered})}")
+    print(f"  保留原版 : {len(preserved)} 字 {'（日文专用形）' if preserved else ''}"
+          f"{'：' + ''.join(preserved[:60]) if preserved else ''}")
+    print(f"  后备渲染 : {len(fallback_used)} 字"
+          f"{'：' + ''.join(fallback_used) if fallback_used else ''}")
+    if preserve_blank:
+        print(f"  原版即空 : {len(preserve_blank)} 字 {''.join(preserve_blank)}"
+              "（未改动，与原盘一致）")
     print("\n=== 渲染墨占比 ===")
     for cell_h, rs in ink_stats.items():
         if rs:
@@ -296,9 +398,16 @@ def main() -> None:
 
     if args.sheet and not args.only_chars:
         chars = [e.char for e in entries if (e.char, 24) in rendered]
+        if args.sheet_limit and len(chars) > args.sheet_limit:
+            borrows = [e.char for e in entries if e.kind == "borrow"
+                       and (e.char, 24) in rendered]
+            rest = [c for c in chars if c not in set(borrows)]
+            keep = borrows[:args.sheet_limit]
+            keep += rest[:max(0, args.sheet_limit - len(keep))]
+            chars = keep
         save_sheet(chars, {ch: rendered[(ch, 24)] for ch in chars},
                    Path(args.sheet))
-        print(f"样张: {args.sheet}")
+        print(f"样张: {args.sheet}（{len(chars)} 字）")
 
     if problems:
         print("\n=== 问题清单 ===")

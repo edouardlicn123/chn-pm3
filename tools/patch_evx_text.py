@@ -45,6 +45,25 @@ ALLOC = Path("data/text/slot_allocation.csv")
 # SJIS 编码
 # ---------------------------------------------------------------------------
 
+def _charset_for_allocation(alloc_path: Path) -> Optional[set]:
+    """分配表若登记在 pm3.toml 的某分盘下，返回该盘冻结字符集（门禁用）。"""
+    try:
+        from charset_lib import load_manifest
+        from config import load_config
+        cfg = load_config()
+        target = Path(alloc_path).resolve()
+        for code in cfg.languages:
+            lang = cfg.lang(code)
+            if cfg.path(lang.allocation).resolve() != target:
+                continue
+            manifest = cfg.path(lang.charset)
+            if manifest.exists():
+                return set(load_manifest(manifest))
+    except Exception:
+        pass
+    return None
+
+
 def code_to_znn_index(code: int) -> Optional[int]:
     """lead 0x81-0x84（JIS 1-8 区）→ ZNN 槽位，非法返回 None。"""
     b1, b2 = code >> 8, code & 0xFF
@@ -73,7 +92,8 @@ def code_to_zng_index(code: int) -> Optional[int]:
 class SjisEncoder:
     """译文 Unicode → DC 引擎 SJIS 字节。"""
 
-    def __init__(self, alloc_path: Path, font_dir: Path):
+    def __init__(self, alloc_path: Path, font_dir: Path,
+                 charset: Optional[set] = None):
         self.alloc: Dict[str, int] = {}
         with open(alloc_path, encoding="utf-8-sig", newline="") as fh:
             for row in csv.DictReader(fh):
@@ -83,6 +103,10 @@ class SjisEncoder:
         self.font_dir = font_dir
         self.unk: Dict[str, int] = {}
         self._native_map: Optional[SlotMap] = None   # 惰性构建：仅 alloc 缺字回退时用
+        # 冻结集门禁（devdocs/007 Step 6）：分配表属某分盘时自动加载其 manifest
+        self.charset: Optional[set] = charset
+        if self.charset is None:
+            self.charset = _charset_for_allocation(alloc_path)
 
     def _native_kanji_code(self, ch: str) -> Optional[int]:
         """汉字不在借字表时，回退到 cp932 原生码（若字库有非空字形）。
@@ -124,6 +148,8 @@ class SjisEncoder:
             return bytes((o,))          # 控制字节（\x1b 等）由引擎解析
         if o < 0x7F:
             return bytes((o,))          # ASCII
+        if self.charset is not None and _is_kanji(ch) and ch not in self.charset:
+            raise ValueError(f"{ch!r} 不在冻结字符集")
         if _is_kanji(ch):
             code = self.alloc.get(ch)
             if code is None:

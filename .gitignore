@@ -32,7 +32,9 @@ data/*.csv
 data/text/*.jsonl
 data/text/*.sqlite3
 data/text/*.sqlite3-*
+data/text/pm2_batches/
 data/text/*.sqlite3.bak-*
+data/text/*.bak-*
 
 # 临时文件
 __pycache__/
@@ -55,11 +57,20 @@ tools/upstream/udp-release/*.tar.gz
 # 补丁产物：全部由 tools + data/text 配置再生，不入库
 patches/
 
+# 镜像产物：由 patches + write_dc_disc/reapply 再生，不入库
+out/
+
 # 参考资源：版权本体提取物
 reference/dc-talk/
 
+# 系统字体（本地下载，不入库）
+reference/fonts/
+
 # 上游第三方仓库（本地参考克隆，不入库）
 tools/upstream/
+
+# 上游 submodule 描述文件（gitlink 已随 upstream 整体排除，此文件为悬空配置）
+.gitmodules
 
 # 语料：版权文本（XP/PC98 官方译文导出）
 data/text/corpus_zh_hans.txt

@@ -39,8 +39,13 @@ ORIG_DIR = ROOT / "reference" / "dc-game-extracted" / "EVX"
 PATCH_DIRS = {
     "hant": ROOT / "patches" / "EVX-hant",
     "hans": ROOT / "patches" / "EVX-hans",
+    "zht": ROOT / "patches" / "EVX-zht",
 }
-ALLOC = ROOT / "data" / "text" / "slot_allocation.csv"
+ALLOCS = {
+    "hant": ROOT / "data" / "text" / "slot_allocation.csv",
+    "hans": ROOT / "data" / "text" / "slot_allocation.csv",
+    "zht": ROOT / "data" / "text" / "alloc_zht.csv",
+}
 FONT_DIR = ROOT / "reference" / "dc-game-extracted" / "FONT"
 
 
@@ -102,7 +107,7 @@ def audit(only: str | None = None, version: str = "hant",
     problems 元素：(name, seg_idx, orig_widths, patch_widths, orig_text, patch_text)。
     n_menu 为实际参与风险判定的菜单段数（含 \\x1b[ 且内容有变化）。"""
     patch_dir = PATCH_DIRS[version]
-    enc = SjisEncoder(str(ALLOC), str(FONT_DIR))
+    enc = SjisEncoder(str(ALLOCS[version]), str(FONT_DIR))
     problems = []
     n_files = n_segs = n_menu = 0
     for pf in sorted(patch_dir.glob("*.EVX")):
@@ -142,7 +147,7 @@ def audit(only: str | None = None, version: str = "hant",
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="EVX 行宽/幻影折行审计")
-    ap.add_argument("--version", choices=("hant", "hans"), default="hant",
+    ap.add_argument("--version", choices=("hant", "hans", "zht"), default="hant",
                     help="审计哪个补丁目录（默认 hant）")
     ap.add_argument("--file", default=None, help="只审计文件名含此子串的")
     ap.add_argument("--all-lines", action="store_true",

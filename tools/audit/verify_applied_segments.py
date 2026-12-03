@@ -4,7 +4,8 @@
 对每段做机器可判定的四条一致性检查：
   1. 控制码序列（位置/换行/颜色等）必须与日文段完全一致
   2. 可变占位符 token（%xxx、#nn、\\x1b…）集合必须一致
-  3. ASCII 数字串必须一致（金额/年龄/坐标）
+  3. 数字串必须一致（金额/年龄/坐标；全角归一；
+     单个数字允许写成中文数字，如「４科」→「四科」，记 digit-cjk-numeral 非硬失败）
   4. 日文汉字（jp2t 归一后）与译文汉字不能零重叠（纯 ASCII 段除外）
 
 输出 work/hidden-align/verify/ 下 checklist.csv（含 flag）与 summary。
@@ -19,6 +20,7 @@ import json
 import re
 import sqlite3
 import sys
+import unicodedata
 from collections import Counter
 from pathlib import Path
 
@@ -34,6 +36,27 @@ CJK = re.compile(r"[\u4e00-\u9fff]")
 KANA = re.compile(r"[\u3040-\u309f\u30a0-\u30ff]")
 TOKEN = re.compile(r"%[a-z0-9_]+|#[0-9]+")
 ESC = re.compile(r"\x1b\[?[0-9A-Za-z/;]*[A-Za-z\]]?")
+CN_DIGIT = {
+    "〇": "0", "零": "0", "一": "1", "二": "2", "兩": "2", "两": "2",
+    "三": "3", "四": "4", "五": "5", "六": "6", "七": "7", "八": "8", "九": "9",
+}
+
+
+def digits(t: str) -> list[str]:
+    return re.findall(r"\d+", unicodedata.normalize("NFKC", t))
+
+
+def cjk_numerals_explain(missing: Counter, extra: Counter, zh: str) -> bool:
+    if extra:
+        return False
+    for k in missing.elements():
+        if not (k.isascii() and k.isdigit() and len(k) == 1):
+            return False
+        chars = [c for c, d in CN_DIGIT.items() if d == k]
+        if not any(c in zh for c in chars):
+            return False
+    return True
+
 
 
 def jp2t_map() -> dict:
@@ -73,10 +96,13 @@ def audit(seg_ja: bytes, text_ja: str, zh: str, m: dict) -> tuple[list[str], dic
         detail["tok_zh"] = sorted(tzh)
 
     # 3) 数字
-    nja = re.findall(r"\d+", strip_ctrl_keep(text_ja))
-    nzh = re.findall(r"\d+", strip_ctrl_keep(zh))
+    nja = digits(strip_ctrl_keep(text_ja))
+    nzh = digits(strip_ctrl_keep(zh))
     if nja != nzh:
-        flags.append("digit-mismatch")
+        if cjk_numerals_explain(Counter(nja) - Counter(nzh), Counter(nzh) - Counter(nja), zh):
+            flags.append("digit-cjk-numeral")
+        else:
+            flags.append("digit-mismatch")
         detail["num_ja"] = nja
         detail["num_zh"] = nzh
 
@@ -115,7 +141,8 @@ def esc_sig(s: str) -> str:
             j = i + 1
             if j < n and s[j] == "%":
                 j += 1
-                while j < n and (s[j].isalnum() or s[j] == "_"):
+                # 宏名仅 ASCII；全角字符是文本，不能吞进签名（与 patch_hidden_fill 字节语义一致）
+                while j < n and ((s[j].isascii() and s[j].isalnum()) or s[j] == "_"):
                     j += 1
                 out.append(s[i:j]); i = j; continue
             while j < n and not (0x40 <= ord(s[j]) <= 0x7E):
@@ -139,7 +166,8 @@ def ctrl_sig(s: str) -> str:
             j = i + 1
             if j < n and s[j] == "%":
                 j += 1
-                while j < n and (s[j].isalnum() or s[j] == "_"):
+                # 宏名仅 ASCII；全角字符是文本，不能吞进签名（与 patch_hidden_fill 字节语义一致）
+                while j < n and ((s[j].isascii() and s[j].isalnum()) or s[j] == "_"):
                     j += 1
                 out.append(s[i:j]); i = j; continue
             if j < n and s[j] == "#":

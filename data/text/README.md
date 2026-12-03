@@ -21,10 +21,10 @@ python3 tools/extract_pm3xp_disc.py file reference/pm3winxp/PM3XP_V_25.img Pm3w/
 python3 tools/extract_pm3xp_fpa.py evx reference/pm3winxp-extracted/Pm3w/PM3SYS0.FPA reference/pm3xp-text
 
 # 2) 导出 XP 繁中字符串（产出 pm3xp_text.jsonl）
-python3 tools/export_pm3xp_text.py /home/edo/chn-pm3
+python3 tools/export_pm3xp_text.py .
 
 # 3) 汇总建库（DC + DOS + XP）
-python3 tools/export_all_text.py /home/edo/chn-pm3 data/text
+python3 tools/export_all_text.py . data/text
 ```
 
 产物：

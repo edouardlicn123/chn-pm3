@@ -29,6 +29,7 @@ TRACKS = [
 ]
 DEFAULT_PREFIX = "Princess Maker Collection (Japan)"
 GAP_LBA = 415346
+GAP_SECTORS = 430
 HIDDEN_SLOTS = [
     ("HIDDEN/NAMEIN", 831488, 6144),
     ("HIDDEN/_talk0", 843776, 6144),
@@ -82,16 +83,20 @@ def main() -> None:
     ap.add_argument("--manifest", type=Path, default=ROOT / "data/file_manifest.csv")
     ap.add_argument("--expected", type=Path, default=ROOT / "work/patch-hant")
     ap.add_argument("--out", type=Path, default=ROOT / "work/dbg/sector-diff-hant.json")
+    ap.add_argument("--extra", nargs="*", default=[],
+                    help="额外视为预期改动的 manifest 相对路径（如 PRIMA2.EXE）")
     ap.add_argument("--prefix", default=DEFAULT_PREFIX,
                     help="track BIN filename prefix")
     args = ap.parse_args()
 
     files, starts = load_manifest(args.manifest)
     expected = {name for name, _, _ in HIDDEN_SLOTS}
+    expected.add("HIDDEN/<gap>")
     for root, _, names in os.walk(args.expected):
         for n in names:
             rel = os.path.relpath(os.path.join(root, n), args.expected)
             expected.add(rel.replace("\\", "/"))
+    expected.update(args.extra)
 
     diffs = []
     by_track = Counter()
@@ -115,6 +120,8 @@ def main() -> None:
                     continue
                 abs_lba = base + idx
                 rel = map_lba(abs_lba, files, starts) or map_hidden(abs_lba)
+                if rel is None and GAP_LBA <= abs_lba < GAP_LBA + GAP_SECTORS:
+                    rel = "HIDDEN/<gap>"     # 隐藏区其余容器，项目自有补丁范围
                 ndiff = sum(x != y for x, y in zip(a[USER:USER + USER_SIZE],
                                                    b[USER:USER + USER_SIZE]))
                 user_diff_bytes += ndiff

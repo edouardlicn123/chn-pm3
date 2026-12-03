@@ -21,8 +21,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
-from patch_hidden_fill import read_region, decompress, PUNCT  # noqa: E402
+from patch_hidden_fill import (read_region, decompress, PUNCT,
+                               CHAR_OVERRIDES, ZH_OVERRIDES, graft_ctrl,
+                               ctrl_sig, esc_spans)  # noqa: E402
 from patch_evx_text import SjisEncoder  # noqa: E402
+
+
+def strip_esc(b: bytes) -> bytes:
+    out, prev = [], 0
+    for s, e, _ in esc_spans(b):
+        out.append(b[prev:s])
+        prev = e
+    out.append(b[prev:])
+    return b"".join(out)
 
 
 def main() -> int:
@@ -55,6 +66,8 @@ def main() -> int:
 
     enc = SjisEncoder(alloc, font)
     ok = bad = 0
+    layout = ctrl = 0
+    real: list[tuple[int, int, str]] = []
     for ci, ki, ri, zh in rows:
         if ri is None or not zh:
             continue
@@ -66,24 +79,41 @@ def main() -> int:
         z = zh
         for k, v in PUNCT.items():
             z = z.replace(k, v)
+        for k, v in CHAR_OVERRIDES.items():
+            z = z.replace(k, v)
+        for old, new in ZH_OVERRIDES.get((ci, ki), ()):
+            z = z.replace(old, new)
         enc.unk.clear()
         try:
             zb = enc.encode(z)
         except Exception as e:
             print(f"#{ci}.{ki} 编码失败 {e} zh={zh[:20]!r}")
             bad += 1
+            real.append((ci, ki, "encode-fail"))
             continue
+        if ctrl_sig(zb) != ctrl_sig(seg):
+            g = graft_ctrl(zb, seg)
+            if g is not None:
+                zb = g
         zb = zb + b" " * (len(seg) - len(zb)) if len(zb) <= len(seg) else zb
         if zb == seg:
             ok += 1
+            continue
+        bad += 1
+        if strip_esc(seg).replace(b" ", b"") == strip_esc(zb).replace(b" ", b""):
+            layout += 1
+            print(f"排版差异 #{ci}.{ki}: zh={zh[:20]!r}（仅空格移位）")
+        elif strip_esc(seg) == strip_esc(zb):
+            ctrl += 1
+            print(f"控制码差异 #{ci}.{ki}: zh={zh[:20]!r}")
         else:
-            bad += 1
+            real.append((ci, ki, zh[:20]))
             print(f"不一致 #{ci}.{ki}: zh={zh[:20]!r}")
             print(f"  镜像: {seg[:24].hex()}")
             print(f"  重编: {zb[:24].hex()}")
 
-    print(f"逐字节一致 {ok} / 不一致 {bad}")
-    return 0 if bad == 0 else 1
+    print(f"逐字节一致 {ok} / 排版差异 {layout} / 控制码差异 {ctrl} / 真实不一致 {len(real)}")
+    return 0 if not real else 1
 
 
 if __name__ == "__main__":

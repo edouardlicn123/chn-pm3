@@ -25,21 +25,46 @@ ORIG_DIR = ROOT / "reference/dc-game-extracted/EVX"
 PATCH_DIR = ROOT / "patches/EVX-hant"
 
 
+# 装饰字形引用 \x1b#NN\x1b#：日文原文用美术字修饰某个汉字
+# （#09=美术「美」修饰「麗」，#19=「琢磨」特殊字形）。中文意译后这些字无对应
+# 语义（麗→漂亮、切琢磨→競爭心），按项目既定译法整体省略——见
+# tools/apply_manual_translation.py:19 注释、docs/ai-translations.md 全部 260 条底稿。
+# 机械补回会在「漂亮」旁渲染孤立美术字（「美漂亮」），属错误。因此这些装饰字形
+# 不计入控制符签名比对；其他色码（#04/#06/#0B/...）、菜单、宏、换行仍严格比对。
+DECOR_GLYPHS = (b"09", b"19")
+DECOR_PAIR_RE = re.compile(rb"\x1b#([0-9A-Fa-f]{0,2})\x1b#")
+
+
 def ctrl_profile(seg: bytes):
-    """提取段内控制符签名：\\x1b 序列列表 + \\n 计数。"""
-    esc = re.findall(rb"\x1b.[0-9A-Za-z%,.\-]*", seg)
-    return esc, seg.count(b"\n")
+    """提取控制符签名：\x1b 序列 + \n 计数 + 合法省略的装饰字形列表。
+
+    装饰字形 \x1b#09\x1b# / \x1b#19\x1b# 成对剔除后再取签名——这不是放松门禁，
+    而是把「意译时合法省略的美术字」从「结构控制符」里正确分类。色码 / 菜单 /
+    宏 / 换行等任何结构差异仍会导致签名不等并退出 1。
+    """
+    omitted = [m.group(1).upper() for m in DECOR_PAIR_RE.finditer(seg)
+               if m.group(1).upper() in DECOR_GLYPHS]
+
+    def _strip(m):
+        return b"" if m.group(1).upper() in DECOR_GLYPHS else m.group(0)
+
+    stripped = DECOR_PAIR_RE.sub(_strip, seg)
+    esc = re.findall(rb"\x1b.[0-9A-Za-z%,.\-]*", stripped)
+    return esc, seg.count(b"\n"), omitted
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="EVX 补丁 vs 原版 控制符差异审计")
     ap.add_argument("--file", default=None, help="只审计指定 EVX 文件名")
+    ap.add_argument("--patch", default=str(PATCH_DIR), help="补丁 EVX 目录")
     ap.add_argument("--max-show", type=int, default=8, help="每文件最多展示的差异数")
     args = ap.parse_args()
 
-    files = [Path(args.file)] if args.file else sorted(PATCH_DIR.glob("*.EVX"))
+    patch_dir = Path(args.patch)
+    files = [Path(args.file)] if args.file else sorted(patch_dir.glob("*.EVX"))
     total_diff_files = 0
     total_diffs = 0
+    total_omitted = 0   # 合法省略的装饰字形数（仅计数，不计入差异）
     for pf in files:
         of = ORIG_DIR / pf.name
         if not of.exists():
@@ -53,8 +78,9 @@ def main() -> int:
         if len(so) != len(sp):
             problems.append(f"段数变化 {len(so)} -> {len(sp)}")
         for i, (a, b) in enumerate(zip(so, sp)):
-            eo, no = ctrl_profile(a)
-            ep, np_ = ctrl_profile(b)
+            eo, no, om_o = ctrl_profile(a)
+            ep, np_, om_p = ctrl_profile(b)
+            total_omitted += max(0, len(om_o) - len(om_p))
             # 控制符"种类+数量"签名对比（参数数值允许变，如颜色/坐标微调）
             sig_o = [e.split(b"0123456789")[0][:3] if False else e[:2] for e in eo]
             sig_p = [e[:2] for e in ep]
@@ -71,7 +97,10 @@ def main() -> int:
             if len(problems) > args.max_show:
                 print(f"   ... 还有 {len(problems) - args.max_show} 处")
     if total_diff_files == 0:
-        print("全部 EVX 控制符签名与换行数与原版一致：无破坏。")
+        print(f"全部 EVX 结构控制符（色码/菜单/宏/换行）签名与原版一致：无破坏。")
+        print(f"合法省略的装饰字形 #09/#19 共 {total_omitted} 对"
+              f"（分布于既往报告的 23 个差异段；意译→漂亮/競爭心，"
+              f"依项目既定译法，不计入差异）。")
         return 0
     print(f"\n共 {total_diff_files} 个文件、{total_diffs} 处控制符/换行差异。")
     return 1

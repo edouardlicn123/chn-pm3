@@ -1,0 +1,737 @@
+{
+ "note": "PM3.EXE P0 表：职业/访客/原因/格式/菜单/商品25槽。ja/span 为 DC 原表实测，zh 取自 XP 官方繁中；manual-shorten 为容量收紧，xp-normalized 仅将 U+223C 归一为 U+FF5E。",
+ "source": "reference/pm3winxp-extracted/PM3WIN.exe",
+ "pointer_table": "0x382cc",
+ "pointer_delta": "0x11800",
+ "entries": [
+  {
+   "dc": "0x388e0",
+   "span": 8,
+   "kind": "job_name",
+   "ja": "学校",
+   "zh": "學校",
+   "xp": "0x5ea7c",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x388e8",
+   "span": 44,
+   "kind": "job_desc",
+   "ja": "学校に行って教養と協調性を身に付けます。",
+   "zh": "去學校上課，可學習教養和協調性。",
+   "xp": "0x5ea84",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38914",
+   "span": 12,
+   "kind": "job_name",
+   "ja": "武術道場",
+   "zh": "武術道場",
+   "xp": "0x5eaa8",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38920",
+   "span": 40,
+   "kind": "job_desc",
+   "ja": "剣の修行を通じて、体と心を鍛えます。",
+   "zh": "修行劍術，可鍛練身體和心靈。",
+   "xp": "0x5eab4",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38948",
+   "span": 12,
+   "kind": "job_name",
+   "ja": "ダンス教室",
+   "zh": "舞蹈教室",
+   "xp": "0x5ead4",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38954",
+   "span": 36,
+   "kind": "job_desc",
+   "ja": "ダンスを習って素敵なレディに変身。",
+   "zh": "學習舞蹈，以培養淑女的氣質。",
+   "xp": "0x5eae0",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38978",
+   "span": 12,
+   "kind": "job_name",
+   "ja": "料理教室",
+   "zh": "料理教室",
+   "xp": "0x5eb00",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38984",
+   "span": 36,
+   "kind": "job_desc",
+   "ja": "お料理を習って家庭的な女の子に。",
+   "zh": "學習料理，以培養居家女性的嫻淑。",
+   "xp": "0x5eb0c",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x389a8",
+   "span": 12,
+   "kind": "job_name",
+   "ja": "音楽教室",
+   "zh": "音樂教室",
+   "xp": "0x5eb30",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x389b4",
+   "span": 40,
+   "kind": "job_desc",
+   "ja": "歌と楽器を習って感性を磨きましょう。",
+   "zh": "學習唱歌和樂器，來磨練感性。",
+   "xp": "0x5eb3c",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x389dc",
+   "span": 12,
+   "kind": "job_name",
+   "ja": "絵画教室",
+   "zh": "繪畫教室",
+   "xp": "0x5eb5c",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x389e8",
+   "span": 36,
+   "kind": "job_desc",
+   "ja": "絵を習って芸術的センスを磨きます。",
+   "zh": "學習繪畫，來磨練藝術的感受性。",
+   "xp": "0x5eb68",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38a0c",
+   "span": 12,
+   "kind": "job_name",
+   "ja": "行儀見習い",
+   "zh": "禮儀教室",
+   "xp": "0x5eb88",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38a18",
+   "span": 52,
+   "kind": "job_desc",
+   "ja": "昔からの礼儀作法を学ぶのもレディのたしなみです。",
+   "zh": "學習禮儀，乃是淑女的必修課程。",
+   "xp": "0x5eb94",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38a4c",
+   "span": 8,
+   "kind": "job_name",
+   "ja": "教会",
+   "zh": "教會",
+   "xp": "0x5ebb4",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38a54",
+   "span": 36,
+   "kind": "job_desc",
+   "ja": "教会で道徳心を身に付けましょう。",
+   "zh": "在教會裡，可以修得道德心。",
+   "xp": "0x5ebbc",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38a78",
+   "span": 12,
+   "kind": "job_name",
+   "ja": "断食道場",
+   "zh": "斷食道場",
+   "xp": "0x5ebd8",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38a84",
+   "span": 36,
+   "kind": "job_desc",
+   "ja": "まあ、ダイエット教室って感じです。",
+   "zh": "可以說是減肥中心吧！",
+   "xp": "0x5ebe4",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38aa8",
+   "span": 8,
+   "kind": "job_name",
+   "ja": "農場",
+   "zh": "農場",
+   "xp": "0x5ebfc",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38ab0",
+   "span": 52,
+   "kind": "job_desc",
+   "ja": "農場で農作業。野菜を作ったり家畜の世話をしたり。",
+   "zh": "在農場種菜、以及飼養家畜之類的。",
+   "xp": "0x5ec04",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38ae4",
+   "span": 8,
+   "kind": "job_name",
+   "ja": "市場",
+   "zh": "市場",
+   "xp": "0x5ec28",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38aec",
+   "span": 32,
+   "kind": "job_desc",
+   "ja": "市場のお店で店番のアルバイト。",
+   "zh": "在市場的商店裡，看店以及打雜。",
+   "xp": "0x5ec30",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38b0c",
+   "span": 8,
+   "kind": "job_name",
+   "ja": "メイド",
+   "zh": "女傭",
+   "xp": "0x5ec50",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38b14",
+   "span": 48,
+   "kind": "job_desc",
+   "ja": "お金持ちの貴族の屋敷で、お掃除や炊事をします。",
+   "zh": "在有錢人的家中，做掃地煮飯的工作。",
+   "xp": "0x5ec58",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38b44",
+   "span": 8,
+   "kind": "job_name",
+   "ja": "鉱山",
+   "zh": "礦山",
+   "xp": "0x5ec7c",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38b4c",
+   "span": 56,
+   "kind": "job_desc",
+   "ja": "鉱山で男の坑夫たちに交じっての力仕事です。大変そう。",
+   "zh": "在礦山裡，使用勞力和男礦夫一起做粗重的工作。",
+   "xp": "0x5ec84",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38b84",
+   "span": 8,
+   "kind": "job_name",
+   "ja": "大工",
+   "zh": "木工",
+   "xp": "0x5ecb4",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38b8c",
+   "span": 48,
+   "kind": "job_desc",
+   "ja": "大工さんの見習いとして、建築現場で働きます。",
+   "zh": "當木工的助手，在建築工地裡工作。",
+   "xp": "0x5ecbc",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38bbc",
+   "span": 12,
+   "kind": "job_name",
+   "ja": "家庭教師",
+   "zh": "家庭教師",
+   "xp": "0x5ece0",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38bc8",
+   "span": 40,
+   "kind": "job_desc",
+   "ja": "貴族のお屋敷で子供に勉強を教えます。",
+   "zh": "在貴族的家中，教小孩唸書。",
+   "xp": "0x5ecec",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38bf0",
+   "span": 8,
+   "kind": "job_name",
+   "ja": "子守り",
+   "zh": "托育",
+   "xp": "0x5ed08",
+   "origin": "manual-shorten"
+  },
+  {
+   "dc": "0x38bf8",
+   "span": 40,
+   "kind": "job_desc",
+   "ja": "託児所で小さな子供たちの世話をします。",
+   "zh": "在托兒所裡，照顧小朋友。",
+   "xp": "0x5ed14",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38c20",
+   "span": 8,
+   "kind": "job_name",
+   "ja": "王宮",
+   "zh": "王宮",
+   "xp": "0x5ed30",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38c28",
+   "span": 52,
+   "kind": "job_desc",
+   "ja": "王様の宮殿でメイドのお仕事。王子様に会えるかな？",
+   "zh": "在國王的宮殿裡，做傭人的工作，說不定還能遇見王子。",
+   "xp": "0x5ed38",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38c5c",
+   "span": 8,
+   "kind": "job_name",
+   "ja": "用心棒",
+   "zh": "保鑣",
+   "xp": "0x5ed6c",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38c64",
+   "span": 56,
+   "kind": "job_desc",
+   "ja": "酒場で酔っぱらいや悪人を追い払う仕事です。危険かも？",
+   "zh": "在酒店裡，負責驅趕醉鬼或壞人，可能會有點危險吧！",
+   "xp": "0x5ed74",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38c9c",
+   "span": 12,
+   "kind": "job_name",
+   "ja": "家事手伝い",
+   "zh": "做家事",
+   "xp": "0x5eda8",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38ca8",
+   "span": 28,
+   "kind": "job_desc",
+   "ja": "自宅で掃除や炊事をします。",
+   "zh": "在自己的家中掃地煮飯。",
+   "xp": "0x5edb0",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38cc4",
+   "span": 8,
+   "kind": "job_name",
+   "ja": "酒場",
+   "zh": "酒場",
+   "xp": "0x5edc8",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38ccc",
+   "span": 36,
+   "kind": "job_desc",
+   "ja": "街の酒場でウエイトレスのお仕事。",
+   "zh": "在城裡的酒店裡，端盤子打雜。",
+   "xp": "0x5edd0",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38cf0",
+   "span": 12,
+   "kind": "job_name",
+   "ja": "ホステス",
+   "zh": "坐檯小姐",
+   "xp": "0x5edf0",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38cfc",
+   "span": 44,
+   "kind": "job_desc",
+   "ja": "酒場でお客さんの相手をします。大丈夫かナ？",
+   "zh": "在酒店裡陪客人喝酒，這種工作安全嗎？",
+   "xp": "0x5edfc",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38d28",
+   "span": 12,
+   "kind": "job_name",
+   "ja": "自由行動",
+   "zh": "自由行動",
+   "xp": "0x5ee24",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38d34",
+   "span": 44,
+   "kind": "job_desc",
+   "ja": "お嬢様の好きにさせます。ま、大丈夫でしょ。",
+   "zh": "隨小姐的喜好，看她想做什麼，就做什麼。",
+   "xp": "0x5ee30",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38d60",
+   "span": 12,
+   "kind": "job_name",
+   "ja": "自宅で休む",
+   "zh": "在宅靜養",
+   "xp": "0x5ee58",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38d6c",
+   "span": 52,
+   "kind": "job_desc",
+   "ja": "自宅で静養して病気を治します。お金はかかりません。",
+   "zh": "在自己的家裡靜養治病。不用花錢。",
+   "xp": "0x5ee64",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38da0",
+   "span": 8,
+   "kind": "job_name",
+   "ja": "入院",
+   "zh": "入院",
+   "xp": "0x5ee88",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38da8",
+   "span": 60,
+   "kind": "job_desc",
+   "ja": "診療所に入院して病気を治します。こっちはお金がかかるよ\u001bn。",
+   "zh": "到診所去治病，要花錢\u001bn。",
+   "xp": "0x5ee90",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38de4",
+   "span": 12,
+   "kind": "job_name",
+   "ja": "バカンス",
+   "zh": "渡假",
+   "xp": "0x5eeac",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38df0",
+   "span": 56,
+   "kind": "job_desc",
+   "ja": "親子でなかよく観光へ。どうせわたしゃお留守番でしょ。",
+   "zh": "父女兩人好好的去觀光旅行，反正，我會留在家裡看家。",
+   "xp": "0x5eeb4",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38e28",
+   "span": 12,
+   "kind": "job_name",
+   "ja": "ネコの看病",
+   "zh": "看護小貓",
+   "xp": "0x5eee8",
+   "origin": "manual-shorten"
+  },
+  {
+   "dc": "0x38e34",
+   "span": 8,
+   "kind": "job_desc",
+   "ja": "にゃ？",
+   "zh": "喵？",
+   "xp": "0x5eef8",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38e3c",
+   "span": 12,
+   "kind": "job_name",
+   "ja": "さくら祭",
+   "zh": "櫻花祭",
+   "xp": "0x5ef00",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38e48",
+   "span": 16,
+   "kind": "job_desc",
+   "ja": "やっぱり魅力～",
+   "zh": "果然還是魅力～",
+   "xp": "0x5ef08",
+   "origin": "xp-normalized"
+  },
+  {
+   "dc": "0x38e58",
+   "span": 12,
+   "kind": "job_name",
+   "ja": "新年園遊会",
+   "zh": "新年園遊會",
+   "xp": "0x5ef18",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38e64",
+   "span": 12,
+   "kind": "job_desc",
+   "ja": "氣質かも～",
+   "zh": "或許氣質～",
+   "xp": "0x5ef24",
+   "origin": "manual-shorten"
+  },
+  {
+   "dc": "0x38e70",
+   "span": 8,
+   "kind": "job_name",
+   "ja": "収穫祭",
+   "zh": "收穫祭",
+   "xp": "0x5ef34",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38e78",
+   "span": 20,
+   "kind": "job_desc",
+   "ja": "基本は體力　　～",
+   "zh": "基本上是體力～",
+   "xp": "0x5ef3c",
+   "origin": "xp-normalized"
+  },
+  {
+   "dc": "0x38e8c",
+   "span": 8,
+   "kind": "reason",
+   "ja": "00で",
+   "zh": "00",
+   "xp": "0x5ef4c",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38e94",
+   "span": 24,
+   "kind": "reason",
+   "ja": "雇い主に断られたために",
+   "zh": "由於被雇主拒絕了，",
+   "xp": "0x5ef50",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38eac",
+   "span": 20,
+   "kind": "reason",
+   "ja": "病気になったために",
+   "zh": "由於生病了，",
+   "xp": "0x5ef64",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38ec0",
+   "span": 24,
+   "kind": "reason",
+   "ja": "病気がなおったために",
+   "zh": "由於病養好了，",
+   "xp": "0x5ef74",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38ed8",
+   "span": 24,
+   "kind": "reason",
+   "ja": "子猫を看病したために",
+   "zh": "由於照顧小貓，",
+   "xp": "0x5ef84",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38ef0",
+   "span": 16,
+   "kind": "reason",
+   "ja": "娘のお願いで",
+   "zh": "應女兒要求，",
+   "xp": "0x5ef94",
+   "origin": "manual-shorten"
+  },
+  {
+   "dc": "0x38f00",
+   "span": 20,
+   "kind": "reason",
+   "ja": "お金がないために",
+   "zh": "因為沒錢，",
+   "xp": "0x5efa8",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38f14",
+   "span": 24,
+   "kind": "reason",
+   "ja": "雇い主に断られたために",
+   "zh": "由於被雇主拒絕了，",
+   "xp": "0x5efb4",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38f2c",
+   "span": 44,
+   "kind": "reason",
+   "ja": "参加したため",
+   "zh": "因為參加了，",
+   "xp": "0x5efc8",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38f58",
+   "span": 44,
+   "kind": "format",
+   "ja": "「%s」に%s「%s」はキャンセルされました。",
+   "zh": "「%s」%s「%s」被取消了。",
+   "xp": "0x5efd8",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38f84",
+   "span": 44,
+   "kind": "format",
+   "ja": "「%s」は%s何もせずぶらぶらしていました。",
+   "zh": "「%s」%s什麼都沒做，就這樣打混過去了。",
+   "xp": "0x5eff4",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x38fb0",
+   "span": 36,
+   "kind": "format",
+   "ja": "「%s」は%s「%s」に変更されました。",
+   "zh": "「%s」%s更改為「%s」了。",
+   "xp": "0x5f01c",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x3ddf8",
+   "span": 8,
+   "kind": "profession",
+   "ja": "商人",
+   "zh": "商人",
+   "xp": "0x65054",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x3de00",
+   "span": 8,
+   "kind": "profession",
+   "ja": "旅芸人",
+   "zh": "旅藝人",
+   "xp": "0x6505c",
+   "origin": "manual-shorten"
+  },
+  {
+   "dc": "0x3de08",
+   "span": 12,
+   "kind": "profession",
+   "ja": "旅の僧侶",
+   "zh": "旅行僧侶",
+   "xp": "0x65068",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x3de14",
+   "span": 12,
+   "kind": "profession",
+   "ja": "没落貴族",
+   "zh": "沒落貴族",
+   "xp": "0x65074",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x3de20",
+   "span": 12,
+   "kind": "profession",
+   "ja": "引退騎士",
+   "zh": "引退騎士",
+   "xp": "0x65080",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x3de2c",
+   "span": 8,
+   "kind": "profession",
+   "ja": "風来坊",
+   "zh": "流浪者",
+   "xp": "0x6508c",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x3adac",
+   "span": 8,
+   "kind": "menu",
+   "ja": "もどる",
+   "zh": "退回",
+   "xp": "0x610b0",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x3b060",
+   "span": 8,
+   "kind": "menu",
+   "ja": "英数",
+   "zh": "英數",
+   "xp": "0x61360",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x3b070",
+   "span": 8,
+   "kind": "menu",
+   "ja": "もどる",
+   "zh": "退回",
+   "xp": "0x61370",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x3b348",
+   "span": 8,
+   "kind": "menu",
+   "ja": "もどる",
+   "zh": "退回",
+   "xp": "0x61370",
+   "origin": "xp"
+  },
+  {
+   "dc": "0x39824",
+   "span": 28,
+   "kind": "item_desc",
+   "ja": "非行化少女に人気のイカス服",
+   "zh": "叛逆少女最喜歡的辣妹服。",
+   "xp": "0x5fa2c",
+   "origin": "xp"
+  }
+ ]
+}

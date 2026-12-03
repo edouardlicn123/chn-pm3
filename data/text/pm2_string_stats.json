@@ -536,7 +536,7 @@
     }
   ],
   "charset_entry_count": 1834,
-  "exe": "/home/edo/chn-pm3/reference/dc-game-extracted/PRIMA2.EXE",
+  "exe": "./reference/dc-game-extracted/PRIMA2.EXE",
   "section": ".data",
   "allow_ascii": true,
   "allow_halfwidth": true

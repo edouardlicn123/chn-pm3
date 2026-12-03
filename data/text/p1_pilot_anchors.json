@@ -1,0 +1,31 @@
+{
+  "_note": "P1 试点锚点：只记录 DC kept_idx → XP 文件/seq；译文一律从 XP 官方库读取。",
+  "67": [
+    {
+      "kept_idx": 36,
+      "xp_file": "OHKYU.EVX",
+      "xp_seq": 36,
+      "evidence": "011 §2.2：王宮で働けるのは… = 能在王宮裡做事…（同序）"
+    },
+    {
+      "kept_idx": 38,
+      "xp_file": "OHKYU.EVX",
+      "xp_seq": 38,
+      "evidence": "011 锚点文件同序：うわ゛～… = 哇∼，好漂亮…（控制码/长度均通过）"
+    }
+  ],
+  "84": [
+    {
+      "kept_idx": 2,
+      "xp_file": "VACANCES.EVX",
+      "xp_seq": 2,
+      "evidence": "011 §2.2：あ……ありがとう、お父さん。 = 啊……謝謝爸爸。"
+    },
+    {
+      "kept_idx": 10,
+      "xp_file": "VACANCES.EVX",
+      "xp_seq": 11,
+      "evidence": "语义/控制码一致：お父さん、大好き = 我最喜歡爸爸了。"
+    }
+  ]
+}
